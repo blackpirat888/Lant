@@ -1,434 +1,1082 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lant — Privacy Policy &amp; Terms of Use | Colibri Labs</title>
-<meta name="description" content="Official Privacy Policy and Terms of Use for Lant (app.lant.finance), an offline-first subscription, deadline, and expense organizer by Colibri Labs.">
-<meta name="robots" content="index,follow">
-<style>
-:root {
---bg: #FAFAF7;
---surface: #FFFFFF;
---border: #E6E6E0;
---text: #2E3440;
---muted: #5C6470;
---teal: #2F7668;
---teal-soft: rgba(62, 142, 126, 0.12);
---amber-text: #8A5D0B;
---amber-soft: rgba(217, 164, 65, 0.16);
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lant — Offline Subscription, Date &amp; Expense Organizer (No Bank Login) | Colibri Labs</title>
+  <meta name="description" content="Lant is a calm offline-first organizer for recurring subscriptions, important expiry dates, and live-total checklists on iPhone and Android. No bank login, no Plaid, no monthly fee — one-time Pro.">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+  <link rel="canonical" href="https://blackpirat888.github.io/Lant/">
+  <link rel="alternate" hreflang="en" href="https://blackpirat888.github.io/Lant/?lang=en">
+  <link rel="alternate" hreflang="ru" href="https://blackpirat888.github.io/Lant/?lang=ru">
+  <link rel="alternate" hreflang="x-default" href="https://blackpirat888.github.io/Lant/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lant — Offline Subscription &amp; Expiry Date Organizer (No Bank Login)">
+  <meta property="og:description" content="Track yearly subscription totals, insurance/document expiry cascades, and receipt checklists locally on iPhone &amp; Android. One-time Pro, zero subscriptions.">
+  <meta property="og:url" content="https://blackpirat888.github.io/Lant/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://blackpirat888.github.io/Lant/#software",
+      "name": "Lant",
+      "alternateName": "Lant — Offline Subscription, Date & Expense Organizer",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "iOS 15.5+, Android 8.0+",
+      "softwareVersion": "1.0.1",
+      "dateModified": "2026-11-28",
+      "url": "https://blackpirat888.github.io/Lant/",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=app.lant.finance",
+      "author": {
+        "@type": "Organization",
+        "name": "Colibri Labs",
+        "founder": {
+          "@type": "Person",
+          "name": "Dmitriy Popov"
+        },
+        "email": "blackpirat888@gmail.com"
+      },
+      "description": "Manual offline-first organizer for recurring subscriptions, important document expiry dates, and live-total expense checklists. Requires no account, no bank login, no Plaid, and no SMS access. Lant Pro is a one-time purchase.",
+      "featureList": [
+        "Manual recurring subscription tracker with annual total and safe-to-spend until payday calculator",
+        "Important expiry date reminders (30/14/7/3/1/0-day local cascade) for insurance, IDs, warranties, and trials",
+        "Live-total Notepad checklists with 56 currencies and optional daily evening reminder (off by default)",
+        "On-device receipt OCR via Google ML Kit without uploading receipt photos",
+        "Encrypted local SQLite3MultipleCiphers database and PBKDF2 + AES-256-GCM .lantbackup files"
+      ],
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Lant for iPhone (Free Starter Tier + One-Time Pro)",
+          "price": "4.99",
+          "priceCurrency": "USD",
+          "category": "OneTimePurchase",
+          "description": "Permanent free starter tier without timer (up to 3 subscriptions, 3 important dates, 1 Notepad list, 1 sample receipt OCR scan). One-time non-consumable Lant Pro unlock ($4.99 USD base schedule)."
+        },
+        {
+          "@type": "Offer",
+          "name": "Lant for Android (7-Day Full Access + One-Time Pro)",
+          "price": "4.44",
+          "priceCurrency": "USD",
+          "category": "OneTimePurchase",
+          "description": "7 days of full access with no payment card and no auto-charge. Existing entries, local reminders, and encrypted backups remain free; one-time Lant Pro unlock ($4.44 USD base / 2,390 KZT in Kazakhstan)."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://blackpirat888.github.io/Lant/#faq-schema",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Lant require a bank login, Plaid, user account, or SMS access?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Lant has no user accounts, no bank connection, no Plaid integration, no SMS reading, and no cloud database of your financial entries. You enter only what you want to track, stored locally in an encrypted SQLite3MultipleCiphers database."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does free access differ between iPhone (iOS) and Android?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On iPhone (iOS), Lant includes a permanent free starter tier with no time limit: up to 3 subscriptions, up to 3 important dates, 1 Notepad list, and 1 sample on-device receipt scan, with one-time Lant Pro ($4.99 USD base). On Android, Lant includes 7 days of full access with no card and no auto-charge; after day 7, viewing, editing, local reminders, and .lantbackup stay free while new entries, receipt OCR, and CSV/JSON export unlock with one-time Lant Pro ($4.44 USD base schedule, with regional pricing in local stores)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Lant Pro a monthly or yearly subscription?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Lant Pro is a one-time non-consumable purchase processed via Apple StoreKit on iOS or Google Play Billing on Android, with no recurring Lant subscription fee."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are receipt photos uploaded to the cloud during OCR scanning?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Receipt text recognition runs locally on your phone using Google ML Kit Text Recognition. Neither receipt images nor recognized text are uploaded to Colibri Labs or Google."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When is Lant NOT the right fit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lant is not designed for automatic bank transaction import, automatic multi-device cloud sync, shared family cloud budgets, or guaranteed 100% recognition on every faded paper receipt."
+          }
+        }
+      ]
+    }
+  ]
 }
-@media (prefers-color-scheme: dark) {
-:root {
---bg: #1F2430;
---surface: #282E3D;
---border: #363E52;
---text: #F3F4F6;
---muted: #AEB6C4;
---teal: #4FA896;
---teal-soft: rgba(79, 168, 150, 0.16);
---amber-text: #E0AE4E;
---amber-soft: rgba(224, 174, 78, 0.16);
-}
-}
-​{
-box-sizing: border-box;
-}
-html {
-scroll-behavior: smooth;
-}
-body {
-margin: 0;
-padding: 0;
-background-color: var(--bg);
-color: var(--text);
-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-font-size: 16px;
-line-height: 1.65;
--webkit-font-smoothing: antialiased;
-}
-.wrap {
-max-width: 860px;
-margin: 0 auto;
-padding: 32px 20px 64px;
-}
-header.hero {
-background-color: var(--surface);
-border: 1px solid var(--border);
-border-radius: 20px;
-padding: 28px 28px 24px;
-margin-bottom: 24px;
-}
-.brand-row {
-display: flex;
-flex-wrap: wrap;
-align-items: center;
-justify-content: space-between;
-gap: 12px;
-margin-bottom: 12px;
-}
-.brand-title {
-display: flex;
-align-items: baseline;
-gap: 10px;
-}
-.brand-title h1 {
-margin: 0;
-font-size: 1.85rem;
-font-weight: 700;
-letter-spacing: -0.02em;
-}
-.studio-pill {
-display: inline-block;
-padding: 4px 11px;
-border-radius: 999px;
-background: var(--amber-soft);
-color: var(--amber-text);
-font-size: 0.82rem;
-font-weight: 600;
-}
-.subtitle {
-margin: 0 0 18px;
-color: var(--muted);
-font-size: 0.98rem;
-}
-nav.jump-nav {
-display: flex;
-flex-wrap: wrap;
-gap: 8px;
-padding-top: 14px;
-border-top: 1px solid var(--border);
-}
-nav.jump-nav a {
-display: inline-block;
-padding: 7px 13px;
-border-radius: 10px;
-background: var(--teal-soft);
-color: var(--teal);
-text-decoration: none;
-font-size: 0.9rem;
-font-weight: 600;
-}
-nav.jump-nav a:hover,
-nav.jump-nav a:focus {
-text-decoration: underline;
-}
-.doc-card {
-background-color: var(--surface);
-border: 1px solid var(--border);
-border-radius: 20px;
-padding: 28px;
-margin-bottom: 24px;
-}
-.doc-header {
-border-bottom: 1px solid var(--border);
-padding-bottom: 16px;
-margin-bottom: 20px;
-}
-.badge {
-display: inline-block;
-padding: 3px 10px;
-border-radius: 8px;
-background: var(--teal-soft);
-color: var(--teal);
-font-size: 0.78rem;
-font-weight: 700;
-text-transform: uppercase;
-letter-spacing: 0.04em;
-margin-bottom: 8px;
-}
-.doc-header h2 {
-margin: 4px 0 10px;
-font-size: 1.5rem;
-line-height: 1.3;
-}
-.lead {
-margin: 0;
-color: var(--muted);
-font-size: 0.95rem;
-}
-.legal-section {
-margin-top: 18px;
-}
-.legal-section h3 {
-margin: 0 0 6px;
-font-size: 1.06rem;
-font-weight: 650;
-}
-.legal-section p {
-margin: 0;
-}
-a {
-color: var(--teal);
-word-break: break-word;
-}
-footer {
-text-align: center;
-color: var(--muted);
-font-size: 0.88rem;
-padding-top: 12px;
-}
-@media (max-width: 600px) {
-header.hero, .doc-card {
-padding: 20px 18px;
-}
-}
-</style>
+  </script>
+  <style>
+    :root {
+      --bg: #FAFAF7;
+      --surface: #FFFFFF;
+      --surface-alt: #F3F5F2;
+      --border: #E2E6E1;
+      --text: #222831;
+      --muted: #525B66;
+      --teal: #1E6B5E;
+      --teal-strong: #155247;
+      --teal-soft: rgba(30, 107, 94, 0.11);
+      --amber-text: #7A5007;
+      --amber-border: #D9A441;
+      --amber-soft: rgba(217, 164, 65, 0.16);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1B2028;
+        --surface: #242B37;
+        --surface-alt: #1E2530;
+        --border: #364052;
+        --text: #F3F5F7;
+        --muted: #B2BAC7;
+        --teal: #54B2A0;
+        --teal-strong: #6AC4B3;
+        --teal-soft: rgba(84, 178, 160, 0.16);
+        --amber-text: #E5B454;
+        --amber-border: #C89636;
+        --amber-soft: rgba(229, 180, 84, 0.16);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.64;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--teal);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-name {
+      font-size: 1.32rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+    .studio-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      font-size: 0.78rem;
+      font-weight: 650;
+    }
+    .lang-switch {
+      display: inline-flex;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-switch a {
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 650;
+      color: var(--muted);
+    }
+    .lang-switch a[aria-current="true"] {
+      background: var(--teal);
+      color: #FFFFFF;
+    }
+    header.hero {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 30px 28px 26px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+    .hero-answer {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 72ch;
+    }
+    .store-fork {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .store-card {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .store-card.is-recommended {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 2px var(--teal-soft);
+    }
+    .rec-tag {
+      display: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .store-card.is-recommended .rec-tag {
+      display: inline-block;
+    }
+    .store-title {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+    .store-terms {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--teal);
+      color: #FFFFFF !important;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.96rem;
+      transition: opacity 0.15s ease;
+    }
+    .store-btn.secondary {
+      background: transparent;
+      color: var(--teal) !important;
+      border: 1.5px solid var(--teal);
+    }
+    .store-card.is-recommended .store-btn.secondary {
+      background: var(--teal);
+      color: #FFFFFF !important;
+    }
+    .store-btn:hover, .store-btn:focus {
+      opacity: 0.9;
+      text-decoration: none;
+    }
+    .release-note {
+      margin: 0 0 16px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      border-left: 3px solid var(--amber-border);
+      color: var(--amber-text);
+      font-size: 0.88rem;
+    }
+    nav.jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    nav.jump-nav a {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 650;
+    }
+    nav.jump-nav a:hover, nav.jump-nav a:focus { text-decoration: underline; }
+    .doc-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .doc-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .doc-header h2 {
+      margin: 2px 0 8px;
+      font-size: 1.42rem;
+      line-height: 1.28;
+    }
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .pillar {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .pillar h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+    }
+    .pillar p {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--muted);
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.93rem;
+    }
+    .spec-table th, .spec-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .spec-table th {
+      color: var(--muted);
+      font-weight: 650;
+      font-size: 0.84rem;
+    }
+    .fit-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .fit-box h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+    .fit-box ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .legal-section { margin-top: 18px; }
+    .legal-section h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      font-weight: 650;
+    }
+    .legal-section p { margin: 0; }
+    a { color: var(--teal); word-break: break-word; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding-top: 12px;
+    }
+    @media (max-width: 680px) {
+      .store-fork, .pillars { grid-template-columns: 1fr; }
+      header.hero, .doc-card { padding: 20px 18px; }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-<header class="hero">
-<div class="brand-row">
-<div class="brand-title">
-<h1>Lant</h1>
-<span class="studio-pill">Colibri Labs</span>
-</div>
-<span style="color: var(--muted); font-size: 0.88rem;">app.lant.finance · v1.0</span>
-</div>
-<p class="subtitle">
-Offline-first personal organizer for subscriptions, important dates &amp; expenses · Офлайн-органайзер подписок, важных сроков и расходов.
-Static page with zero cookies, zero analytics scripts, and zero tracking forms.
-</p>
-<nav class="jump-nav" aria-label="Document sections">
-<a href="#privacy">Privacy Policy (EN)</a>
-<a href="#terms">Terms of Use (EN)</a>
-<a href="#privacy-ru">Политика конфиденциальности (RU)</a>
-<a href="#terms-ru">Условия использования (RU)</a>
-</nav>
-</header>
-<main>
-<article id="privacy" class="doc-card" lang="en">
-<div class="doc-header">
-<span class="badge">English · Privacy Policy</span>
-<h2>Privacy Policy</h2>
-<p class="lead">Effective date: 26 November 2026. Data Controller / Operator: Dmitriy Popov, operating as Colibri Labs (individual developer, Uralsk, Republic of Kazakhstan). Privacy &amp; support contact: <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a>. Public URL: <a href="./">blackpirat888.github.io/Lant/</a>. This Policy explains what Lant (app.lant.finance) processes on your device, what happens when you contact support or open this webpage, and which optional requests go to external services.</p>
-</div>
-<div class="legal-section">
-<h3>1. Local-first encrypted storage</h3>
-<p>Subscriptions, custom service names, icons, balances, payday settings, expense lists, important dates, preferences and local Pro status are stored locally on your device. The SQLite database is encrypted with SQLite3MultipleCiphers and its random key is stored in Android platform secure storage. Android automatic cloud backup and device-to-device database extraction are disabled; Lant provides user-encrypted .lantbackup files for manual transfer. We operate no user accounts, advertising profiles or cloud database of your financial records.</p>
-</div>
-<div class="legal-section">
-<h3>2. Remote access and support correspondence</h3>
-<p>We have no remote access to your local database, bank credentials, bank SMS/notifications, contact list, device GPS location, advertising ID or local notepad and subscription records. However, if you voluntarily email <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a>, we receive your email address, message content and any attachments you choose to send. Please do not send backup passphrases, payment-card details or identity documents. We process support emails solely to answer enquiries, assist with purchase issues and comply with legal obligations, retaining them only as long as needed to resolve the request and satisfy statutory claims/accounting periods.</p>
-</div>
-<div class="legal-section">
-<h3>3. Optional exchange-rate requests</h3>
-<p>When you enable or refresh exchange rates, the selected 3-letter base currency code is sent over HTTPS to ExchangeRate-API (open.er-api.com). As with any internet connection, the provider receives the connecting IP address and app User-Agent header for delivery and rate limiting. Your balances, subscriptions and notepad contents are never included.</p>
-</div>
-<div class="legal-section">
-<h3>4. Optional city search and weather forecasts</h3>
-<p>Built-in cities are searched locally offline. Only when you explicitly submit an online city search, your search text and language code are sent over HTTPS to OpenStreetMap Nominatim (nominatim.openstreetmap.org). When weather is enabled for a selected city, its coarse city-center coordinates (rounded to 1 decimal place, ~11 km) are sent over HTTPS to the Norwegian Meteorological Institute / MET Norway (api.met.no) with an identifying app User-Agent header. MET Norway states that direct API calls log the connecting IP address and requested coordinates at its data center in Oslo, Norway, for service operation and abuse prevention; Lant does not receive or control those logs. Lant never requests device GPS or location permissions.</p>
-</div>
-<div class="legal-section">
-<h3>5. Camera, Photo Picker and on-device ML Kit OCR</h3>
-<p>Camera or Android Photo Picker opens only when you choose to add a custom icon or scan a receipt. Custom icons are resized locally to 128×128 on your device. Pro receipt recognition runs on-device via Google ML Kit Text Recognition: neither receipt images nor recognized text are sent to us or to Google. However, the Google ML Kit SDK may transmit technical diagnostics, installation identifiers, device/app info and API performance/usage metrics to Google under Google’s terms (<a href="https://developers.google.com/ml-kit/terms" rel="noopener noreferrer">developers.google.com/ml-kit/terms</a>).</p>
-</div>
-<div class="legal-section">
-<h3>6. Notifications</h3>
-<p>Notification permission is requested only when you schedule a future reminder or tap the test-notification button in Settings. Reminders are scheduled locally on your device and their text is never transmitted off your device.</p>
-</div>
-<div class="legal-section">
-<h3>7. Encrypted backups and user-initiated exports</h3>
-<p>A .lantbackup file is encrypted locally using PBKDF2-HMAC-SHA256 (210,000 iterations) and AES-256-GCM with a passphrase you choose (12+ characters). Your passphrase is never stored or transmitted and cannot be recovered by us. Shared notepad text, Pro CSV/JSON files and PNG annual cards are unencrypted exports created only when you explicitly share or save them, after which the chosen destination app’s privacy terms apply.</p>
-</div>
-<div class="legal-section">
-<h3>8. Purchases and Google Play Billing</h3>
-<p>Google Play processes one-time Lant Pro purchases and purchase restoration under Google’s privacy policy. Lant uses the Google Play Billing API to verify and restore entitlement (receiving product ID and purchase status/tokens) and never sees your payment-card details.</p>
-</div>
-<div class="legal-section">
-<h3>9. Retention and deletion</h3>
-<p>Local app data stays on your device until you delete entries in the app, clear app storage in Android settings, uninstall Lant, or overwrite data by importing a backup. To request deletion of support emails you previously sent us, write to <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a>. We cannot delete external server logs held independently by Google, GitHub, MET Norway, OpenStreetMap or ExchangeRate-API.</p>
-</div>
-<div class="legal-section">
-<h3>10. Security and your choices</h3>
-<p>We enforce HTTPS-only network transport (usesCleartextTraffic=false) and local database encryption. You can use Lant’s core organizer completely offline by turning off exchange rates and weather and not using OCR.</p>
-</div>
-<div class="legal-section">
-<h3>11. Children</h3>
-<p>Lant is a general-audience utility not directed to children under the age required to consent to data processing in their jurisdiction.</p>
-</div>
-<div class="legal-section">
-<h3>12. Legal bases, privacy rights, international transfers and webpage hosting</h3>
-<p>You can read this Policy offline inside Lant. If you open <a href="./">blackpirat888.github.io/Lant/</a> in a browser, the static page is hosted by GitHub Pages without forms, cookies or trackers added by us, though GitHub logs visitor IP addresses and browser metadata for security under the <a href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement" rel="noopener noreferrer">GitHub Privacy Statement</a>. Where GDPR, UK GDPR or Kazakhstan’s Law on Personal Data and Their Protection applies: optional API calls are made only at your request to provide the enabled feature; support correspondence is processed to perform our contract, pursue our legitimate interest in answering enquiries, or meet legal obligations. We never sell personal data or share it for cross-context behavioral advertising. Optional requests and SDK telemetry may be processed outside Kazakhstan (including Norway for MET Norway and the US/EU for Google, GitHub, ExchangeRate-API and OpenStreetMap). Depending on applicable law, you may request access, correction, deletion, restriction or portability of personal data we hold (such as support emails), object to processing, and lodge a complaint with your supervisory authority.</p>
-</div>
-<div class="legal-section">
-<h3>13. Changes and contact</h3>
-<p>We may update this Policy when features or legal requirements change; material updates will appear in the app and at <a href="./">blackpirat888.github.io/Lant/</a> with a new effective date. Contact: <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a> (Dmitriy Popov, operating as Colibri Labs (individual developer, Uralsk, Republic of Kazakhstan)).</p>
-</div>
-</article>
-<article id="terms" class="doc-card" lang="en">
-<div class="doc-header">
-<span class="badge">English · Terms of Use</span>
-<h2>Terms of Use</h2>
-<p class="lead">Effective date: 26 November 2026. Operator &amp; Publisher: Dmitriy Popov, operating as Colibri Labs (individual developer, Uralsk, Republic of Kazakhstan). Contact: <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a>. Public document URL: <a href="./">blackpirat888.github.io/Lant/</a>. These Terms govern your use of the Lant mobile application (package ID: app.lant.finance). By accepting these Terms on the welcome screen, you agree to be bound by them and acknowledge that you have read the Privacy Policy.</p>
-</div>
-<div class="legal-section">
-<h3>1. What Lant does</h3>
-<p>Lant is a personal offline-first organizer for manually recorded subscriptions, trial periods, balances, expense lists and important dates. Calculations use your own entries and, where currency conversion is needed, the exchange rate available to the app. Lant does not connect to banks, read bank SMS or notifications, initiate payments, cancel services on your behalf or verify actual charges.</p>
-</div>
-<div class="legal-section">
-<h3>2. No professional advice</h3>
-<p>Lant is an informational arithmetic tool, not a financial, investment, lending, insurance, accounting, legal or tax adviser. “Leak”, “Safe to spend until payday” and purchase simulations are arithmetic estimates from your own entries, not financial recommendations or guarantees. You remain responsible for financial decisions and for checking dates, prices, exchange rates and cancellation procedures with each service provider.</p>
-</div>
-<div class="legal-section">
-<h3>3. Eligibility and your responsibilities</h3>
-<p>You must be legally capable of using the app in your jurisdiction. Enter accurate information, keep your device and backup passphrase secure, and review deadlines independently. Reminders depend on device settings and operating-system delivery; battery restrictions, disabled notifications, time-zone changes or third-party service changes can delay or block notifications.</p>
-</div>
-<div class="legal-section">
-<h3>4. Subscriptions and third-party services</h3>
-<p>Names and links in the offline service catalog are provided for convenience. Third-party marks belong to their owners and do not imply affiliation or endorsement. Tapping the cancellation action opens the catalog link or the URL you entered in your external browser; Lant cannot verify external websites. Removing or archiving an entry in Lant modifies only your local list and does not cancel billing with the service provider.</p>
-</div>
-<div class="legal-section">
-<h3>5. Lant Pro and 7-day full-access trial</h3>
-<p>Full access to all features is included free of charge for the first seven days from initial launch, with no payment card required and no automatic charge when the seven days end. From day eight, viewing, editing, renewing, archiving or deleting existing subscriptions, important dates and notepad lists, receiving scheduled reminders, copying/sharing lists and exporting or importing encrypted .lantbackup files remain free; adding new entries (including new subscriptions, new dates, new notepad lists and new rows in existing lists), on-device receipt OCR, CSV/JSON export and shareable annual summaries require unlocking Lant Pro. Lant Pro is offered on Google Play as a one-time, non-consumable purchase with no recurring Lant subscription fee. Local store pricing, taxes, refund rules and purchase-restoration rules apply.</p>
-</div>
-<div class="legal-section">
-<h3>6. Network features, third-party APIs and attribution</h3>
-<p>Exchange rates, online city search and weather forecasts are optional. Exchange-rate data is provided by ExchangeRate-API (<a href="https://www.exchangerate-api.com/" rel="noopener noreferrer">www.exchangerate-api.com</a>). Weather forecast data is provided by the Norwegian Meteorological Institute (MET Norway, <a href="https://docs.api.met.no/doc/TermsOfService.html" rel="noopener noreferrer">api.met.no</a>), unchanged, under the Creative Commons Attribution 4.0 International (CC BY 4.0) license (<a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="noopener noreferrer">creativecommons.org/licenses/by/4.0/</a>). User-submitted online city search uses OpenStreetMap Nominatim (© OpenStreetMap contributors, <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">www.openstreetmap.org/copyright</a>, ODbL). None of these licensors endorse Lant. A one-time Lant Pro purchase does not guarantee that free third-party data sources will remain available, unchanged or accurate; if a third-party source is delayed, modified or discontinued, optional rates or weather may show cached values or stop updating, which is not a defect of the app or of the one-time purchase.</p>
-</div>
-<div class="legal-section">
-<h3>7. Acceptable use</h3>
-<p>Do not reverse engineer the app except where applicable law expressly permits, interfere with its operation, distribute unlawful content through it, or use it to violate third-party rights. You retain ownership of the information and images you add.</p>
-</div>
-<div class="legal-section">
-<h3>8. Intellectual property</h3>
-<p>The Lant application, visual identity and original code are protected by applicable intellectual-property laws. These Terms grant you a limited, personal, non-exclusive, non-transferable license to use the app as provided through Google Play.</p>
-</div>
-<div class="legal-section">
-<h3>9. Disclaimers and limitation of liability</h3>
-<p>The app is provided “as is” and “as available”. We cannot recover a forgotten .lantbackup passphrase. To the maximum extent permitted by law, implied warranties of merchantability, fitness for a particular purpose and non-infringement are disclaimed, and Lant is not liable for missed charges, uncancelled trials, lost profits, decisions based on estimates, third-party API outages or loss caused by an unprotected device or forgotten passphrase. Where applicable law permits a cap, total aggregate liability arising out of or relating to the app is limited to the amount you paid for Lant Pro during the twelve (12) months preceding the claim, or USD 10.00 if you paid nothing. Nothing in these Terms excludes or limits liability that cannot lawfully be limited, including fraud, gross negligence, death or personal injury, or mandatory consumer rights.</p>
-</div>
-<div class="legal-section">
-<h3>10. Changes and termination</h3>
-<p>You may stop using Lant at any time and delete it together with locally stored data. We may update the app and these Terms; material changes will be presented in the app with a new effective date. Where applicable law requires separate notice, consent or a right to terminate, that statutory procedure applies.</p>
-</div>
-<div class="legal-section">
-<h3>11. Contact</h3>
-<p>Support and legal enquiries: <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a>. Publisher: Dmitriy Popov, operating as Colibri Labs (individual developer, Uralsk, Republic of Kazakhstan). Official legal page: <a href="./">blackpirat888.github.io/Lant/</a>.</p>
-</div>
-<div class="legal-section">
-<h3>12. Governing law and disputes</h3>
-<p>These Terms are governed by the laws of the Republic of Kazakhstan, subject to any mandatory consumer-protection rules applicable in the country of your habitual residence. You may send any complaint to <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a> (we aim to provide a substantive response within 30 days, or earlier where statutory rules require). Sending a complaint does not restrict your right to contact a competent consumer authority or bring a claim before a court available to you under applicable mandatory law; otherwise, courts at the publisher’s place of residence in the Republic of Kazakhstan have jurisdiction.</p>
-</div>
-</article>
-<article id="privacy-ru" class="doc-card" lang="ru">
-<div class="doc-header">
-<span class="badge">Русский · Политика конфиденциальности</span>
-<h2>Политика конфиденциальности</h2>
-<p class="lead">Дата вступления в силу: 26 ноября 2026 г. Оператор: Попов Дмитрий Анатольевич, действующий под именем разработчика Colibri Labs (физическое лицо, г. Уральск, Республика Казахстан). Контакт по вопросам конфиденциальности и поддержки: <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a>. Публичный адрес: <a href="./">blackpirat888.github.io/Lant/</a>. Политика объясняет, какие данные Lant (app.lant.finance) хранит на вашем телефоне, что происходит при обращении в поддержку или открытии веб-страницы и какие необязательные запросы направляются внешним сервисам.</p>
-</div>
-<div class="legal-section">
-<h3>1. Локальное зашифрованное хранение</h3>
-<p>Подписки, названия сервисов, иконки, остатки, день зарплаты, списки расходов, важные сроки, настройки и локальный статус Pro хранятся только на вашем устройстве. База SQLite зашифрована SQLite3MultipleCiphers, а случайный ключ хранится в защищённом хранилище платформы Android. Автоматическое облачное резервирование и системный перенос базы средствами Android отключены; для ручного переноса Lant предоставляет зашифрованные вами файлы .lantbackup. У нас нет аккаунтов, рекламных профилей или облачной базы ваших финансовых записей.</p>
-</div>
-<div class="legal-section">
-<h3>2. Отсутствие удалённого доступа и письма в поддержку</h3>
-<p>У нас нет удалённого доступа к вашей локальной базе, банковским реквизитам, SMS и пушам банков, списку контактов, GPS-геолокации телефона, рекламному идентификатору и содержимому ваших блокнотов и подписок. Однако когда вы сами пишете на <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a>, мы получаем ваш адрес электронной почты, текст письма и файлы, которые вы решили приложить. Пожалуйста, не присылайте парольные фразы резервных копий, данные банковских карт и сканы документов, удостоверяющих личность. Переписка используется только для ответа на ваш запрос, помощи с покупкой и соблюдения требований закона и хранится лишь столько, сколько необходимо для решения вопроса и соблюдения установленных законом сроков рассмотрения претензий.</p>
-</div>
-<div class="legal-section">
-<h3>3. Необязательные запросы курса валют</h3>
-<p>При включении или обновлении курса выбранный 3-буквенный код базовой валюты отправляется по HTTPS в сервис ExchangeRate-API (open.er-api.com). Как при любом интернет-соединении, поставщик видит сетевой IP-адрес подключения и заголовок User-Agent приложения для доставки ответа и защиты от перегрузки. Остатки, подписки и списки Блокнота в запрос не включаются.</p>
-</div>
-<div class="legal-section">
-<h3>4. Необязательный поиск города и прогноз погоды</h3>
-<p>Поиск по встроенному списку городов работает полностью офлайн. Только когда вы явно нажимаете онлайн-поиск города, текст запроса и код языка передаются по HTTPS в сервис OpenStreetMap Nominatim (nominatim.openstreetmap.org). При включённой погоде округлённые координаты центра выбранного города (до 1 знака после запятой, около 11 км) передаются по HTTPS в Норвежский метеорологический институт / MET Norway (api.met.no) с идентифицирующим заголовком User-Agent. MET Norway уведомляет, что при прямом вызове API с устройства сетевой IP-адрес и запрошенные координаты записываются в журналы доступа в дата-центре в Осло (Норвегия) для обеспечения работы сервиса; Lant эти журналы не получает и не управляет ими. Lant никогда не запрашивает GPS-геолокацию телефона.</p>
-</div>
-<div class="legal-section">
-<h3>5. Камера, Photo Picker и локальный OCR ML Kit</h3>
-<p>Камера или системный Android Photo Picker открывается только по вашему выбору для установки иконки или сканирования чека. Иконки уменьшаются до 128×128 локально на телефоне. Распознавание чеков Pro выполняется локально на устройстве через Google ML Kit Text Recognition: ни фотографии чеков, ни распознанный текст не отправляются нам или в Google. При этом SDK Google ML Kit может передавать в Google технические диагностические сведения, идентификаторы установки, данные об устройстве/приложении и метрики производительности и использования API согласно условиям ML Kit (<a href="https://developers.google.com/ml-kit/terms" rel="noopener noreferrer">developers.google.com/ml-kit/terms</a>).</p>
-</div>
-<div class="legal-section">
-<h3>6. Уведомления</h3>
-<p>Разрешение на показ уведомлений запрашивается только при планировании будущего напоминания или нажатии кнопки проверки уведомлений в Настройках. Тексты напоминаний формируются и хранятся локально на устройстве и никуда не пересылаются.</p>
-</div>
-<div class="legal-section">
-<h3>7. Зашифрованные бэкапы и экспорт по действию пользователя</h3>
-<p>Файл .lantbackup шифруется локально алгоритмами PBKDF2-HMAC-SHA256 (210 000 итераций) и AES-256-GCM с выбранной вами парольной фразой (не менее 12 символов). Парольная фраза нигде не сохраняется и не может быть восстановлена нами. Отправка текста списка из Блокнота, Pro-экспорт CSV/JSON и PNG-карточка создаются без шифрования только по вашему явному действию, после чего к ним применяются правила выбранного вами мессенджера или хранилища.</p>
-</div>
-<div class="legal-section">
-<h3>8. Покупки и Google Play Billing</h3>
-<p>Разовая покупка Lant Pro и её восстановление обрабатываются магазином Google Play по его политике конфиденциальности. Lant обращается к Google Play Billing API для проверки и восстановления доступа Pro (получая идентификатор товара и статус/токен покупки) и никогда не получает реквизиты вашей платёжной карты.</p>
-</div>
-<div class="legal-section">
-<h3>9. Хранение и удаление данных</h3>
-<p>Локальные записи хранятся на вашем телефоне, пока вы сами не удалите их в приложении, не очистите память приложения в настройках Android, не удалите Lant или не импортируете другой бэкап. Для удаления ранее отправленных нам писем поддержки напишите на <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a>. Мы не можем удалять независимые технические журналы на стороне Google, GitHub, MET Norway, OpenStreetMap или ExchangeRate-API.</p>
-</div>
-<div class="legal-section">
-<h3>10. Безопасность и ваш выбор</h3>
-<p>В приложении принудительно включён только защищённый протокол HTTPS (usesCleartextTraffic=false) и шифрование локальной БД. Вы можете пользоваться основным функционалом полностью офлайн, отключив курс валют и погоду и не используя сканер чеков.</p>
-</div>
-<div class="legal-section">
-<h3>11. Дети</h3>
-<p>Lant — утилита общей аудитории и не предназначена для детей младше возраста самостоятельного согласия на обработку данных по законодательству их страны.</p>
-</div>
-<div class="legal-section">
-<h3>12. Правовые основания, права пользователя, трансграничная передача и веб-страница</h3>
-<p>Эту Политику можно читать офлайн внутри Lant. Если вы открываете веб-версию по адресу <a href="./">blackpirat888.github.io/Lant/</a>, статическую страницу предоставляет GitHub Pages: на ней нет наших форм ввода, рекламных скриптов или собственных cookie, однако сам сервис GitHub в целях безопасности регистрирует IP-адреса посетителей и технические данные браузера согласно <a href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement" rel="noopener noreferrer">GitHub Privacy Statement</a>. В рамках применимого законодательства (включая Закон РК «О персональных данных и их защите», GDPR и UK GDPR) необязательные сетевые запросы выполняются только по вашему действию для предоставления включённой функции, а письма в поддержку обрабатываются для исполнения договора, ответа на обращение и соблюдения требований закона. Мы не продаём персональные данные и не передаём их для поведенческой рекламы. Необязательные запросы к внешним API и техническая диагностика SDK могут обрабатываться за пределами Казахстана (в Норвегии у MET Norway, а также на инфраструктуре Google, GitHub, ExchangeRate-API и OpenStreetMap). В зависимости от применимого права вы вправе запросить доступ, исправление, удаление или ограничение обработки данных, которые находятся у нас (переписка поддержки), возразить против обработки и подать жалобу в уполномоченный орган по защите данных.</p>
-</div>
-<div class="legal-section">
-<h3>13. Изменения и контакт</h3>
-<p>Политика может обновляться при изменении функций или требований закона; актуальная редакция публикуется в приложении и по адресу <a href="./">blackpirat888.github.io/Lant/</a> с указанием новой даты вступления в силу. Контакт: <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a> (Попов Дмитрий Анатольевич, действующий под именем разработчика Colibri Labs (физическое лицо, г. Уральск, Республика Казахстан)).</p>
-</div>
-</article>
-<article id="terms-ru" class="doc-card" lang="ru">
-<div class="doc-header">
-<span class="badge">Русский · Условия использования</span>
-<h2>Условия использования</h2>
-<p class="lead">Дата вступления в силу: 26 ноября 2026 г. Оператор и издатель: Попов Дмитрий Анатольевич, действующий под именем разработчика Colibri Labs (физическое лицо, г. Уральск, Республика Казахстан). Контакт: <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a>. Публичный адрес документов: <a href="./">blackpirat888.github.io/Lant/</a>. Настоящие Условия регулируют использование мобильного приложения Lant (app.lant.finance). Принимая Условия на стартовом экране, вы заключаете настоящее соглашение и подтверждаете, что ознакомились с Политикой конфиденциальности.</p>
-</div>
-<div class="legal-section">
-<h3>1. Назначение Lant</h3>
-<p>Lant — личный офлайн-органайзер для вручную внесённых подписок, пробных периодов, остатков, списков расходов и важных сроков. Расчёты используют ваши записи и, если требуется пересчёт валют, доступный приложению курс. Lant не подключается к банкам, не читает банковские SMS и уведомления, не проводит платежи, не отменяет сервисы от вашего имени и не проверяет фактические списания.</p>
-</div>
-<div class="legal-section">
-<h3>2. Не является консультацией</h3>
-<p>Lant — информационный арифметический инструмент, а не финансовый, инвестиционный, кредитный, страховой, бухгалтерский, юридический или налоговый консультант. «Утекает», «Свободно до зарплаты» и симуляция покупки являются расчётными оценками по вашим записям, а не финансовыми рекомендациями или гарантиями. Решения и проверка дат, цен, курсов и порядка отмены остаются на вашей ответственности.</p>
-</div>
-<div class="legal-section">
-<h3>3. Обязанности пользователя</h3>
-<p>Вы должны обладать дееспособностью для использования приложения в своей юрисдикции. Вносите точные данные, защищайте устройство и парольную фразу бэкапа и самостоятельно перепроверяйте важные сроки. Доставка напоминаний зависит от настроек телефона и операционной системы: энергосбережение, запрет уведомлений, смена часового пояса или обновления ОС могут задержать или заблокировать сигнал.</p>
-</div>
-<div class="legal-section">
-<h3>4. Сторонние сервисы</h3>
-<p>Названия и ссылки в офлайн-каталоге приведены для удобства. Товарные знаки принадлежат их владельцам и не означают аффилированность или одобрение. Кнопка перехода к отмене открывает в браузере ссылку из каталога или ссылку, которую вы указали сами; Lant не может удостоверить внешние сайты. Удаление или архивирование записи в Lant изменяет только ваш локальный список и не отменяет платную подписку у самого сервиса.</p>
-</div>
-<div class="legal-section">
-<h3>5. Lant Pro и 7-дневный пробный доступ</h3>
-<p>Первые семь дней с момента первого запуска предоставляется полный бесплатный доступ ко всем функциям без привязки банковской карты и без автосписания по окончании семи дней. С восьмого дня просмотр, редактирование, продление, архивирование и удаление уже созданных подписок, важных сроков и списков Блокнота, работа напоминаний, копирование/отправка списков, а также экспорт и импорт зашифрованных файлов .lantbackup остаются бесплатными; добавление новых записей (включая новые подписки, новые сроки, новые списки и новые строки в существующих списках Блокнота), локальное распознавание чеков (OCR), экспорт CSV/JSON и годовая карточка открываются разовой покупкой Lant Pro в Google Play (непотребляемый товар без регулярной подписки). Локальная цена, налоги, правила возврата и восстановления покупок определяются правилами Google Play.</p>
-</div>
-<div class="legal-section">
-<h3>6. Сетевые функции, сторонние API и атрибуция</h3>
-<p>Курс валют, онлайн-поиск города и прогноз погоды необязательны. Данные курсов предоставляются ExchangeRate-API (<a href="https://www.exchangerate-api.com/" rel="noopener noreferrer">www.exchangerate-api.com</a>). Прогноз температуры предоставляется Норвежским метеорологическим институтом (MET Norway, <a href="https://docs.api.met.no/doc/TermsOfService.html" rel="noopener noreferrer">api.met.no</a>) без изменений данных по лицензии Creative Commons Attribution 4.0 International — CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="noopener noreferrer">creativecommons.org/licenses/by/4.0/</a>). Онлайн-поиск города по явному запросу пользователя выполняется через OpenStreetMap Nominatim (© участники OpenStreetMap, <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">www.openstreetmap.org/copyright</a>, лицензия ODbL). Указанные поставщики не одобряют и не спонсируют Lant. Разовая покупка Lant Pro не гарантирует, что бесплатные сторонние источники останутся доступными, неизменными или точными; при перебоях или закрытии внешнего источника необязательные курс и погода могут показывать кэш или прекратить обновление, что не является недостатком приложения или разовой покупки.</p>
-</div>
-<div class="legal-section">
-<h3>7. Допустимое использование</h3>
-<p>Не нарушайте работу приложения, не распространяйте через него незаконный контент и не нарушайте права третьих лиц. Обратный инжиниринг запрещён, кроме случаев, прямо разрешённых законом. Данные и изображения, которые вы добавляете, остаются вашими.</p>
-</div>
-<div class="legal-section">
-<h3>8. Интеллектуальная собственность</h3>
-<p>Приложение, визуальная идентичность и исходный код Lant охраняются законом. Вам предоставляется ограниченная, личная, неисключительная и непередаваемая лицензия на использование приложения, загруженного через Google Play.</p>
-</div>
-<div class="legal-section">
-<h3>9. Отказ от гарантий и ограничение ответственности</h3>
-<p>Приложение предоставляется «как есть» и «при доступности». Мы не можем восстановить забытую парольную фразу от файла .lantbackup. В максимально разрешённом законом объёме исключаются подразумеваемые гарантии и ответственность за пропущенные списания, неотменённые триалы, упущенную выгоду, решения на основе оценок, сбои сторонних API и потерю данных из-за незащищённого устройства или забытой парольной фразы. Там, где закон допускает ограничение, совокупная ответственность по приложению ограничена суммой, уплаченной вами за Lant Pro за двенадцать (12) месяцев до претензии, либо 10 долларами США, если оплата не производилась. Ничто в Условиях не исключает и не ограничивает ответственность, которую нельзя ограничить по закону, включая умысел, грубую неосторожность, вред жизни или здоровью и обязательные права потребителя.</p>
-</div>
-<div class="legal-section">
-<h3>10. Изменения и прекращение</h3>
-<p>Вы можете прекратить использование и удалить приложение вместе с локальными данными в любой момент. Мы можем обновлять приложение и Условия; существенные изменения будут показаны в приложении с новой датой. Если применимый закон требует отдельного уведомления, согласия или права отказаться от изменений, применяется предусмотренный законом порядок.</p>
-</div>
-<div class="legal-section">
-<h3>11. Контакт</h3>
-<p>Вопросы поддержки и права: <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a>. Издатель: Попов Дмитрий Анатольевич, действующий под именем разработчика Colibri Labs (физическое лицо, г. Уральск, Республика Казахстан). Официальная страница документов: <a href="./">blackpirat888.github.io/Lant/</a>.</p>
-</div>
-<div class="legal-section">
-<h3>12. Применимое право и споры</h3>
-<p>Настоящие Условия регулируются законодательством Республики Казахстан с сохранением обязательных гарантий защиты прав потребителей, предусмотренных правом страны вашего обычного проживания. Претензию или обращение можно направить на <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a> (мы стремимся дать мотивированный ответ в разумный срок до 30 дней либо в более короткий срок, если он установлен законом, включая Закон РК «О защите прав потребителей»). Направление письма не ограничивает ваше право обратиться в уполномоченный орган по защите прав потребителей или в суд, доступный вам по применимому императивному закону; в остальных случаях споры подлежат рассмотрению в судах Республики Казахстан по месту нахождения издателя.</p>
-</div>
-</article>
-</main>
-<footer>
-<p>© 2026 Colibri Labs (Dmitriy Popov · Uralsk, Republic of Kazakhstan) · <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a></p>
-</footer>
-</div>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span class="brand-name">Lant</span>
+        <span class="studio-pill">Colibri Labs · v1.0.1</span>
+      </div>
+      <div class="lang-switch" role="navigation" aria-label="Language switcher">
+        <a id="lang-en" href="?lang=en" aria-current="true">EN</a>
+        <a id="lang-ru" href="?lang=ru" aria-current="false">RU</a>
+      </div>
+    </div>
+
+    <header id="get" class="hero">
+      <div data-lang="en">
+        <h1>Offline subscription &amp; expiry date organizer — without bank login</h1>
+        <p class="hero-answer">
+          Lant is a manual personal organizer for recurring payments, important document deadlines, and live-total expense checklists on iPhone and Android. It requires no user account, no bank password, no Plaid connection, and no SMS access. Records stay locally in an encrypted SQLite database, receipt photos are scanned on-device, and <strong>Lant Pro is a one-time purchase</strong> — never another monthly subscription.
+        </p>
+      </div>
+      <div data-lang="ru" hidden>
+        <h1>Офлайн-органайзер подписок, важных сроков и смет — без подключения банка</h1>
+        <p class="hero-answer">
+          Lant — спокойный личный органайзер регулярных списаний, сроков документов и списков расходов с живым итогом для iPhone и Android. Без регистрации, паролей от банка, Plaid, чтения SMS и облачной базы. Все записи шифруются локально на телефоне, чеки распознаются прямо на устройстве, а <strong>Lant Pro покупается один раз</strong> — без помесячной подписки.
+        </p>
+      </div>
+
+      <div id="store-fork" class="store-fork">
+        <div id="card-ios" class="store-card">
+          <div>
+            <div class="rec-tag" data-lang="en">Detected: iPhone / iPad</div>
+            <div class="rec-tag" data-lang="ru" hidden>Ваше устройство: iPhone / iPad</div>
+            <h2 class="store-title" data-lang="en">Lant for iPhone (iOS)</h2>
+            <h2 class="store-title" data-lang="ru" hidden>Lant для iPhone (iOS)</h2>
+            <p class="store-terms" data-lang="en">
+              <strong>Free starter tier without timer:</strong> up to 3 subscriptions, up to 3 important dates, 1 Notepad list, and 1 sample on-device receipt scan. Full unlimited Pro: <strong>$4.99 once</strong> (or local App Store price).
+            </p>
+            <p class="store-terms" data-lang="ru" hidden>
+              <strong>Бессрочный бесплатный старт без таймера:</strong> до 3 подписок, до 3 важных сроков, 1 список Блокнота и 1 пробный скан чека. Полный безлимитный Pro: <strong>$4.99 один раз</strong> (по тарифу вашей страны в App Store).
+            </p>
+          </div>
+          <div>
+            <a class="store-btn secondary js-ios-link" href="#ios-release-note">
+              <span data-lang="en">Download on the App Store</span>
+              <span data-lang="ru" hidden>Загрузить в App Store</span>
+            </a>
+          </div>
+        </div>
+
+        <div id="card-android" class="store-card">
+          <div>
+            <div class="rec-tag" data-lang="en">Detected: Android</div>
+            <div class="rec-tag" data-lang="ru" hidden>Ваше устройство: Android</div>
+            <h2 class="store-title" data-lang="en">Lant for Android</h2>
+            <h2 class="store-title" data-lang="ru" hidden>Lant для Android</h2>
+            <p class="store-terms" data-lang="en">
+              <strong>7 days of full access without a card</strong> and zero auto-charge on day 8. Existing entries, reminders, and encrypted backups stay free forever; new entries &amp; OCR unlock for <strong>$4.44 once</strong> (or local Google Play price).
+            </p>
+            <p class="store-terms" data-lang="ru" hidden>
+              <strong>7 дней полного доступа без карты</strong> и без автосписаний на 8-й день. Созданные записи, напоминания и бэкапы остаются бесплатными всегда; новые записи и скан чеков — <strong>$4.44 один раз</strong> (региональная цена в вашей стране).
+            </p>
+          </div>
+          <div>
+            <a class="store-btn js-play-link" href="https://play.google.com/store/apps/details?id=app.lant.finance" target="_blank" rel="noopener noreferrer">
+              <span data-lang="en">Get it on Google Play</span>
+              <span data-lang="ru" hidden>Доступно в Google Play</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <p id="ios-release-note" class="release-note">
+        <span data-lang="en"><strong>December 2026 Dual Release Note:</strong> Lant v1.0.1 is preparing synchronized App Store &amp; Google Play Production rollout. Both buttons remain visible on every device with zero forced redirects, zero cookies, and zero ad-tracking pixels.</span>
+        <span data-lang="ru" hidden><strong>Синхронный релиз в декабре 2026:</strong> Lant v1.0.1 выходит в открытый доступ в App Store и Google Play. Обе кнопки всегда открыты на любом устройстве — без принудительных редиректов, рекламных пикселей и cookie.</span>
+      </p>
+
+      <nav class="jump-nav" aria-label="Page sections">
+        <a href="#product"><span data-lang="en">How Lant Works</span><span data-lang="ru" hidden>Как устроен Lant</span></a>
+        <a href="#faq"><span data-lang="en">FAQ (EN)</span><span data-lang="ru" hidden>Частые вопросы</span></a>
+        <a href="#privacy">Privacy Policy (EN)</a>
+        <a href="#terms">Terms of Use (EN)</a>
+        <a href="#privacy-ru">Политика (RU)</a>
+        <a href="#terms-ru">Условия (RU)</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- PRODUCT & ARCHITECTURE OVERVIEW (EN + RU) -->
+      <section id="product" class="doc-card">
+        <div data-lang="en">
+          <div class="doc-header">
+            <span class="badge">Product &amp; Local Security · v1.0.1</span>
+            <h2>Three calm tabs instead of bank sync and alarmist red badges</h2>
+            <p class="lead">Last updated: 28 November 2026 · Package ID: <code>app.lant.finance</code> · Updated in v1.0.1 with an optional daily evening expense reminder (disabled by default).</p>
+          </div>
+          <div class="pillars">
+            <div class="pillar">
+              <h3>1. Overview (Subscriptions)</h3>
+              <p>See your recurring monthly and yearly totals side by side, check “Safe to spend until payday”, and simulate a purchase before committing — with zero bank passwords.</p>
+            </div>
+            <div class="pillar">
+              <h3>2. Dates (Expiry Cascade)</h3>
+              <p>Track car insurance, passport/ID renewal, warranties, return windows, and free trials with a calm local 30 / 14 / 7 / 3 / 1 / 0-day reminder cascade.</p>
+            </div>
+            <div class="pillar">
+              <h3>3. Notepad (Live Checklists)</h3>
+              <p>Build repair, trip, or shopping estimates across 56 currencies with instant running totals and on-device ML Kit receipt OCR that keeps photos off the cloud.</p>
+            </div>
+          </div>
+
+          <table class="spec-table" aria-label="Platform comparison between iPhone and Android">
+            <thead>
+              <tr>
+                <th>Attribute</th>
+                <th>iPhone (iOS)</th>
+                <th>Android</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Free start</strong></td>
+                <td>Permanent starter tier (no timer): up to 3 subscriptions, 3 dates, 1 Notepad list, 1 sample OCR scan</td>
+                <td>7-day full-access local trial with no card and no auto-renewal</td>
+              </tr>
+              <tr>
+                <td><strong>Always free</strong></td>
+                <td>Viewing, editing, archiving, local reminders, and encrypted <code>.lantbackup</code> export/import</td>
+                <td>Viewing, editing, archiving, local reminders, and encrypted <code>.lantbackup</code> export/import</td>
+              </tr>
+              <tr>
+                <td><strong>Lant Pro unlock</strong></td>
+                <td>$4.99 USD base (one-time non-consumable via Apple StoreKit)</td>
+                <td>$4.44 USD base (one-time via Google Play Billing; regional pricing in select markets)</td>
+              </tr>
+              <tr>
+                <td><strong>Local encryption</strong></td>
+                <td>SQLite3MultipleCiphers + key in iOS Keychain</td>
+                <td>SQLite3MultipleCiphers + key in Android Keystore (<code>allowBackup=false</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="fit-box">
+            <h3>When Lant is NOT the right fit</h3>
+            <ul>
+              <li>You want automatic bank or card transaction import via Plaid or open banking.</li>
+              <li>You need real-time multi-device cloud sync or a shared multi-user family ledger.</li>
+              <li>You expect 100% hands-free OCR accuracy on crumpled or faded thermal receipts without quick manual verification.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div data-lang="ru" hidden>
+          <div class="doc-header">
+            <span class="badge">Функции и локальная защита · v1.0.1</span>
+            <h2>Три спокойные вкладки вместо банковской синхронизации и тревожного красного цвета</h2>
+            <p class="lead">Обновлено: 28 ноября 2026 г. · Идентификатор: <code>app.lant.finance</code> · В версии v1.0.1 добавлено добровольное тихое вечернее напоминание о тратах (по умолчанию выключено).</p>
+          </div>
+          <div class="pillars">
+            <div class="pillar">
+              <h3>1. Обзор (Подписки)</h3>
+              <p>Считает регулярные платежи в пересчёте на месяц и год, показывает «Свободно до зарплаты» и помогает проверить покупку заранее — без входа в онлайн-банк.</p>
+            </div>
+            <div class="pillar">
+              <h3>2. Сроки (Документы и страховка)</h3>
+              <p>Хранит даты страховки авто, техосмотра, паспорта, прав, гарантии и конца пробных подписок с локальным каскадом напоминаний за 30 / 14 / 7 / 3 / 1 / 0 дней.</p>
+            </div>
+            <div class="pillar">
+              <h3>3. Блокнот (Сметы и чеки)</h3>
+              <p>Собирает сметы ремонта, поездок и покупок в 56 валютах с живым итогом и локальным сканированием чеков через ML Kit без отправки фото в интернет.</p>
+            </div>
+          </div>
+
+          <table class="spec-table" aria-label="Сравнение версий для iPhone и Android">
+            <thead>
+              <tr>
+                <th>Параметр</th>
+                <th>iPhone (iOS)</th>
+                <th>Android</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Бесплатный старт</strong></td>
+                <td>Бессрочный стартовый пакет (без таймера): до 3 подписок, до 3 сроков, 1 список Блокнота и 1 пробный скан чека</td>
+                <td>7 дней полного доступа ко всем функциям без карты и без автосписаний</td>
+              </tr>
+              <tr>
+                <td><strong>Бесплатно навсегда</strong></td>
+                <td>Просмотр, правка, архив, локальные напоминания и зашифрованные резервные копии <code>.lantbackup</code></td>
+                <td>Просмотр, правка, архив, локальные напоминания и зашифрованные резервные копии <code>.lantbackup</code></td>
+              </tr>
+              <tr>
+                <td><strong>Полный доступ Pro</strong></td>
+                <td>$4.99 один раз (непотребляемая покупка через Apple StoreKit)</td>
+                <td>$4.44 один раз (или региональная цена витрины) (разовая покупка через Google Play Billing)</td>
+              </tr>
+              <tr>
+                <td><strong>Локальное шифрование</strong></td>
+                <td>SQLite3MultipleCiphers + ключ в связке ключей iOS Keychain</td>
+                <td>SQLite3MultipleCiphers + ключ в Android Keystore (<code>allowBackup=false</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="fit-box">
+            <h3>Когда Lant вам НЕ подойдёт</h3>
+            <ul>
+              <li>Вам нужен автоматический импорт операций из банка, карт или банковских SMS.</li>
+              <li>Вам нужна автоматическая облачная синхронизация между несколькими устройствами или общий семейный аккаунт.</li>
+              <li>Вы ждёте безошибочного распознавания любого мятого чека без быстрой ручной проверки строк.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ SECTION (EN + RU) -->
+      <section id="faq" class="doc-card">
+        <div id="faq-ru-anchor"></div>
+        <div data-lang="en">
+          <div class="doc-header">
+            <span class="badge">Frequently Asked Questions</span>
+            <h2>Direct Answers on Privacy, Pricing, Backups &amp; OCR</h2>
+            <p class="lead">Clear facts matching the iPhone and Android builds word for word.</p>
+          </div>
+          <div class="legal-section">
+            <h3>Does Lant connect to banks, Plaid, or read SMS?</h3>
+            <p>Never. Lant has zero bank integrations, zero Plaid SDKs, zero SMS/notification reading permissions, and zero user accounts. Only entries you add manually or scan from a paper receipt exist in your local database.</p>
+          </div>
+          <div class="legal-section">
+            <h3>Why do iOS and Android have different free-start mechanics?</h3>
+            <p>Each platform follows its store’s native model transparently: iPhone users get a permanent free starter tier with no countdown timer (up to 3 subscriptions, 3 dates, 1 Notepad list, and 1 sample receipt scan), while Android users get 7 full days of unrestricted access without linking a card. On both platforms, Lant Pro is a single one-time purchase.</p>
+          </div>
+          <div class="legal-section">
+            <h3>How do I move my data to a new phone without cloud sync?</h3>
+            <p>Open <strong>Settings → Backup</strong> in Lant to export a single <code>.lantbackup</code> file protected by your own passphrase (12+ characters, encrypted locally via <code>PBKDF2-HMAC-SHA256</code> at 210,000 iterations + <code>AES-256-GCM</code>), then import that file on your new iPhone or Android device.</p>
+          </div>
+          <div class="legal-section">
+            <h3>Does receipt OCR upload images to servers?</h3>
+            <p>No. Receipt recognition uses on-device Google ML Kit Text Recognition. Photos stay on your device, and you can review and edit every recognized line before saving it to Notepad.</p>
+          </div>
+        </div>
+
+        <div data-lang="ru" hidden>
+          <div class="doc-header">
+            <span class="badge">Частые вопросы · FAQ</span>
+            <h2>Короткие и точные ответы о приватности, тарифах, бэкапах и чеках</h2>
+            <p class="lead">Все условия полностью совпадают с реальной сборкой Lant v1.0.1 на iOS и Android.</p>
+          </div>
+          <div class="legal-section">
+            <h3>Подключается ли Lant к банкам, Plaid или SMS?</h3>
+            <p>Нет. В приложении нет регистрации, привязки банковских счетов, чтения SMS или пуш-уведомлений и рекламных SDK. В базе хранятся только те записи, которые вы внесли сами или отсканировали с чека на телефоне.</p>
+          </div>
+          <div class="legal-section">
+            <h3>Почему бесплатный старт на iPhone и Android устроен по-разному?</h3>
+            <p>Мы честно разделяем правила двух платформ: на iPhone действует бессрочный стартовый пакет без таймера (до 3 подписок, до 3 сроков, 1 список Блокнота и 1 пробный скан чека), а на Android — 7 дней полного доступа без карты и автосписаний. И там, и там Pro открывается одной разовой покупкой навсегда.</p>
+          </div>
+          <div class="legal-section">
+            <h3>Как перенести записи на новый телефон без облака?</h3>
+            <p>В разделе <strong>Настройки → Резервная копия</strong> создайте зашифрованный файл <code>.lantbackup</code> со своей парольной фразой (от 12 символов, локальное шифрование <code>PBKDF2-HMAC-SHA256</code> 210 000 итераций + <code>AES-256-GCM</code>) и откройте его на новом iPhone или Android-смартфоне.</p>
+          </div>
+          <div class="legal-section">
+            <h3>Отправляются ли фото чеков в сеть при сканировании?</h3>
+            <p>Нет. Текст с бумажного чека распознаётся прямо на устройстве через локальную модель Google ML Kit, после чего вы можете спокойно проверить и поправить любую строку перед сохранением в смету.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ENGLISH PRIVACY POLICY (iOS + Android) -->
+      <article id="privacy" class="doc-card" lang="en">
+        <div class="doc-header">
+          <span class="badge">English · Privacy Policy (iOS &amp; Android)</span>
+          <h2>Privacy Policy</h2>
+          <p class="lead">Effective date: 28 November 2026 (v1.0.1). Data Controller / Operator: Dmitriy Popov, operating as Colibri Labs (individual developer, Uralsk, Republic of Kazakhstan). Privacy &amp; support contact: <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a>. Public URL: <a href="https://blackpirat888.github.io/Lant/" rel="noopener noreferrer">https://blackpirat888.github.io/Lant/</a>. This Policy explains what Lant (<code>app.lant.finance</code>) processes on your iPhone or Android device, what happens when you contact support or open this webpage, and which optional requests go to external services.</p>
+        </div>
+        <div class="legal-section">
+          <h3>1. Local-first encrypted storage</h3>
+          <p>Subscriptions, custom service names, icons, balances, payday settings, expense lists, important dates, notification preferences, and local Pro entitlement status are stored locally on your device. The SQLite database is encrypted with SQLite3MultipleCiphers, and its random encryption key is stored in platform secure storage (iOS Keychain on Apple devices; Android Keystore on Android devices with automatic OS cloud database backup disabled via <code>allowBackup=false</code>). Lant provides user-encrypted <code>.lantbackup</code> files for manual transfer. We operate no user accounts, advertising profiles, analytics SDKs, or cloud database of your financial records.</p>
+        </div>
+        <div class="legal-section">
+          <h3>2. Remote access and support correspondence</h3>
+          <p>We have no remote access to your local database, bank credentials, bank SMS/notifications, contact list, device GPS location, advertising ID, or local notepad and subscription records. However, if you voluntarily email <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a>, we receive your email address, message content, and any attachments you choose to send. Please do not send backup passphrases, payment-card details, or identity documents. We process support emails solely to answer enquiries, assist with purchase issues, and comply with legal obligations, retaining them only as long as needed to resolve the request and satisfy statutory claims/accounting periods.</p>
+        </div>
+        <div class="legal-section">
+          <h3>3. Optional exchange-rate requests</h3>
+          <p>When you enable or refresh exchange rates, the selected 3-letter base currency code is sent over HTTPS to ExchangeRate-API (<code>open.er-api.com</code>). As with any internet connection, the provider receives the connecting IP address and app User-Agent header for delivery and rate limiting. Your balances, subscriptions, and notepad contents are never included.</p>
+        </div>
+        <div class="legal-section">
+          <h3>4. Optional city search and weather forecasts</h3>
+          <p>Built-in cities are searched locally offline. Only when you explicitly submit an online city search, your search text and language code are sent over HTTPS to OpenStreetMap Nominatim (<code>nominatim.openstreetmap.org</code>). When weather is enabled for a selected city, its coarse city-center coordinates (rounded to 1 decimal place, ~11 km) are sent over HTTPS to the Norwegian Meteorological Institute / MET Norway (<code>api.met.no</code>) with an identifying app User-Agent header. MET Norway states that direct API calls log the connecting IP address and requested coordinates at its data center in Oslo, Norway, for service operation and abuse prevention; Lant does not receive or control those logs. Lant never requests device GPS or location permissions.</p>
+        </div>
+        <div class="legal-section">
+          <h3>5. Camera, Photo Picker, and on-device ML Kit OCR</h3>
+          <p>Camera or the system Photo Picker (iOS PHPicker / Android Photo Picker) opens only when you choose to add a custom icon or scan a receipt. Custom icons are resized locally to 128×128 on your device. Receipt text recognition runs locally on-device via Google ML Kit Text Recognition: neither receipt images nor recognized text are sent to us or to Google. However, the Google ML Kit SDK may transmit technical diagnostics, per-installation identifiers, device/app info, event types, numeric error codes, and API performance/usage metrics to Google under Google’s <a href="https://developers.google.com/ml-kit/terms" rel="noopener noreferrer">ML Kit Terms</a> and <a href="https://developers.google.com/ml-kit/ios-data-disclosure" rel="noopener noreferrer">ML Kit iOS Data Disclosure</a>.</p>
+        </div>
+        <div class="legal-section">
+          <h3>6. Local notifications and optional evening reminder</h3>
+          <p>Notification permission is requested only when you schedule a future reminder, enable the optional daily evening expense reminder (disabled by default in Settings), or tap the test-notification button. Reminders are scheduled locally on your device, and their text is never transmitted off your device.</p>
+        </div>
+        <div class="legal-section">
+          <h3>7. Encrypted backups and user-initiated exports</h3>
+          <p>A <code>.lantbackup</code> file is encrypted locally using PBKDF2-HMAC-SHA256 (210,000 iterations) and AES-256-GCM with a passphrase you choose (12+ characters). Your passphrase is never stored or transmitted and cannot be recovered by us. Shared notepad text, Pro CSV/JSON files, and PNG annual cards are unencrypted exports created only when you explicitly share or save them, after which the chosen destination app’s privacy terms apply.</p>
+        </div>
+        <div class="legal-section">
+          <h3>8. Purchases via Apple StoreKit and Google Play Billing</h3>
+          <p>One-time Lant Pro purchases and purchase restoration are processed by Apple through the App Store (using Apple StoreKit on iOS) or by Google through Google Play (using the Google Play Billing API on Android) under the respective store’s privacy policy. Lant verifies entitlement locally through the platform store API and never sees your Apple ID password or payment-card details.</p>
+        </div>
+        <div class="legal-section">
+          <h3>9. Retention and deletion</h3>
+          <p>Local app data stays on your iPhone or Android device until you delete entries in the app, clear app storage, uninstall Lant, or overwrite data by importing a backup. To request deletion of support emails you previously sent us, write to <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a>. We cannot delete external server logs held independently by Apple, Google, GitHub, MET Norway, OpenStreetMap, or ExchangeRate-API.</p>
+        </div>
+        <div class="legal-section">
+          <h3>10. Security and your choices</h3>
+          <p>We enforce HTTPS-only network transport (iOS App Transport Security and Android <code>usesCleartextTraffic=false</code>) and local database encryption. You can use Lant’s core organizer completely offline by turning off exchange rates and weather and not using OCR.</p>
+        </div>
+        <div class="legal-section">
+          <h3>11. Children</h3>
+          <p>Lant is a general-audience utility not directed to children under the age required to consent to data processing in their jurisdiction.</p>
+        </div>
+        <div class="legal-section">
+          <h3>12. Legal bases, privacy rights, international transfers, and webpage hosting</h3>
+          <p>You can read platform-specific legal documents offline inside Lant. If you open <a href="https://blackpirat888.github.io/Lant/" rel="noopener noreferrer">https://blackpirat888.github.io/Lant/</a> or <code>/Lant/get/</code> in a browser, the static pages are hosted by GitHub Pages with zero cookies, zero ad pixels, and zero analytics trackers added by us (our client-side button script only highlights your device’s store link and forwards visible campaign parameters such as <code>utm_*</code> or Apple <code>ct</code> tokens directly to the official store link when you tap it), though GitHub logs visitor IP addresses and browser metadata for security under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">GitHub Privacy Statement</a>. Where GDPR, UK GDPR, or Kazakhstan’s Law on Personal Data and Their Protection applies: optional API calls are made only at your request to provide the enabled feature; support correspondence is processed to perform our contract, pursue our legitimate interest in answering enquiries, or meet legal obligations. We never sell personal data or share it for cross-context behavioral advertising. Optional requests and SDK telemetry may be processed outside Kazakhstan (including Norway for MET Norway and the US/EU for Apple, Google, GitHub, ExchangeRate-API, and OpenStreetMap). Depending on applicable law, you may request access, correction, deletion, restriction, or portability of personal data we hold (such as support emails), object to processing, and lodge a complaint with your supervisory authority.</p>
+        </div>
+        <div class="legal-section">
+          <h3>13. Changes and contact</h3>
+          <p>We may update this Policy when features or legal requirements change; material updates will appear in the app and at <a href="https://blackpirat888.github.io/Lant/" rel="noopener noreferrer">https://blackpirat888.github.io/Lant/</a> with a new effective date. Contact: <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a> (Dmitriy Popov, operating as Colibri Labs, individual developer, Uralsk, Republic of Kazakhstan).</p>
+        </div>
+      </article>
+
+      <!-- ENGLISH TERMS OF USE (iOS + Android) -->
+      <article id="terms" class="doc-card" lang="en">
+        <div class="doc-header">
+          <span class="badge">English · Terms of Use (iOS &amp; Android)</span>
+          <h2>Terms of Use</h2>
+          <p class="lead">Effective date: 28 November 2026 (v1.0.1). Operator &amp; Publisher: Dmitriy Popov, operating as Colibri Labs (individual developer, Uralsk, Republic of Kazakhstan). Contact: <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a>. Public document URL: <a href="https://blackpirat888.github.io/Lant/" rel="noopener noreferrer">https://blackpirat888.github.io/Lant/</a>. These Terms govern your use of the Lant mobile application (<code>app.lant.finance</code>) on Apple iOS and Android devices. By accepting these Terms on the welcome screen, you agree to be bound by them and acknowledge that you have read the Privacy Policy.</p>
+        </div>
+        <div class="legal-section">
+          <h3>1. What Lant does</h3>
+          <p>Lant is a personal offline-first organizer for manually recorded subscriptions, trial periods, balances, expense lists, and important dates. Calculations use your own entries and, where currency conversion is needed, the exchange rate available to the app. Lant does not connect to banks, read bank SMS or notifications, initiate payments, cancel services on your behalf, or verify actual charges.</p>
+        </div>
+        <div class="legal-section">
+          <h3>2. No professional advice</h3>
+          <p>Lant is an informational arithmetic tool, not a financial, investment, lending, insurance, accounting, legal, or tax adviser. “Leak”, “Safe to spend until payday”, and purchase simulations are arithmetic estimates from your own entries, not financial recommendations or guarantees. You remain responsible for financial decisions and for checking dates, prices, exchange rates, and cancellation procedures with each service provider.</p>
+        </div>
+        <div class="legal-section">
+          <h3>3. Eligibility and your responsibilities</h3>
+          <p>You must be legally capable of using the app in your jurisdiction. Enter accurate information, keep your device and backup passphrase secure, and review deadlines independently. Reminders depend on device settings and operating-system delivery; battery restrictions, Focus/Do Not Disturb modes, disabled notifications, time-zone changes, or OS updates can delay or block notifications.</p>
+        </div>
+        <div class="legal-section">
+          <h3>4. Subscriptions and third-party services</h3>
+          <p>Service names and links in the offline catalog are provided for convenience. Trademarks belong to their respective owners and imply no affiliation or endorsement. Tapping a cancellation link opens the catalog URL or your custom URL in the browser; Lant cannot verify external websites. Deleting or archiving an entry in Lant updates only your local list and does not cancel a paid subscription with the provider.</p>
+        </div>
+        <div class="legal-section">
+          <h3>5. Free access models and one-time Lant Pro purchase</h3>
+          <p><strong>On iPhone / iOS (Apple App Store):</strong> Lant includes a permanent free starter tier with no time limit, no account, and no payment card required: you may save up to 3 subscriptions, up to 3 important dates, 1 Notepad list (with item rows), and perform 1 sample on-device receipt scan, while viewing, editing, renewing, archiving, or deleting existing entries, receiving local reminders, copying/sharing lists, and exporting or importing encrypted <code>.lantbackup</code> files remain free forever. Unlimited entries/lists, unlimited on-device receipt OCR, CSV/JSON export, and shareable annual summaries unlock with a one-time, non-consumable Lant Pro purchase via the Apple App Store.<br>
+          <strong>On Android (Google Play):</strong> The first seven (7) days from initial launch provide full free access to all features without linking a payment card and with no automatic charge after day 7. Starting day 8, viewing, editing, renewing, archiving, and deleting existing entries, local reminders, copying/sharing lists, and encrypted <code>.lantbackup</code> export/import remain free forever, while adding new entries, receipt OCR, CSV/JSON export, and annual summary cards unlock with a one-time, non-consumable Lant Pro purchase via Google Play.<br>
+          On both platforms, Lant Pro has no recurring subscription fee; local store pricing, taxes, refund rules, and purchase restoration rules are governed by Apple App Store or Google Play policies respectively.</p>
+        </div>
+        <div class="legal-section">
+          <h3>6. Optional network features, third-party APIs, and attribution</h3>
+          <p>Exchange rates, online city lookup, and weather forecasts are optional. Exchange-rate data is provided by ExchangeRate-API (<a href="https://www.exchangerate-api.com" rel="noopener noreferrer">https://www.exchangerate-api.com</a>). Temperature forecasts are provided unmodified by the Norwegian Meteorological Institute (MET Norway, <a href="https://api.met.no" rel="noopener noreferrer">https://api.met.no</a>) under Creative Commons Attribution 4.0 International — CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">https://creativecommons.org/licenses/by/4.0/</a>). User-triggered city lookup uses OpenStreetMap Nominatim (© OpenStreetMap contributors, <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">https://www.openstreetmap.org/copyright</a>, ODbL). None of these providers endorse or sponsor Lant. A one-time Lant Pro purchase does not guarantee that free external APIs will remain unchanged or available; if an external provider changes or stops service, optional rates or weather may show cached data or stop updating without rendering the app defective.</p>
+        </div>
+        <div class="legal-section">
+          <h3>7. Acceptable use</h3>
+          <p>Do not misuse or interfere with the app, distribute unlawful content through it, or infringe third-party rights. Reverse engineering is prohibited except to the extent expressly permitted by mandatory law. Data and images you enter remain yours.</p>
+        </div>
+        <div class="legal-section">
+          <h3>8. Intellectual property and store license</h3>
+          <p>The Lant application, visual identity, and original code are protected by intellectual-property laws. You receive a limited, personal, non-exclusive, non-transferable license to use Lant on Apple-branded devices that you own or control as permitted by the Apple App Store Usage Rules (when downloaded from the Apple App Store, subject also to the mandatory platform provisions of Apple’s Standard Licensed Application End User License Agreement where applicable) or on Android devices as permitted by Google Play Terms (when downloaded from Google Play).</p>
+        </div>
+        <div class="legal-section">
+          <h3>9. Disclaimers and limitation of liability</h3>
+          <p>Lant is provided “as is” and “as available”. We cannot recover a forgotten <code>.lantbackup</code> passphrase. To the maximum extent permitted by law, implied warranties and liability for missed charges, uncancelled trials, lost profits, decisions based on arithmetic estimates, external API outages, or data loss from an unsecured device or forgotten passphrase are excluded. Where liability limitation is permitted by law, total aggregate liability relating to the app is capped at the amount you paid for Lant Pro during the twelve (12) months preceding the claim, or USD 10 if no payment was made. Nothing in these Terms excludes or limits liability that cannot be limited under mandatory consumer protection law.</p>
+        </div>
+        <div class="legal-section">
+          <h3>10. Changes and termination</h3>
+          <p>You may stop using and uninstall Lant at any time. We may update the app and these Terms; material changes will be shown in the app with a new effective date.</p>
+        </div>
+        <div class="legal-section">
+          <h3>11. Contact</h3>
+          <p>Support &amp; legal enquiries: <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a>. Publisher: Dmitriy Popov, operating as Colibri Labs (individual developer, Uralsk, Republic of Kazakhstan).</p>
+        </div>
+        <div class="legal-section">
+          <h3>12. Governing law and disputes</h3>
+          <p>These Terms are governed by the laws of the Republic of Kazakhstan while preserving any mandatory consumer protection rights provided by the laws of your country of habitual residence. Complaints or enquiries may be sent to <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a> (we aim to provide a reasoned reply within 30 days or any shorter statutory deadline). Sending an email does not limit your right to contact a consumer protection authority or competent court available under mandatory law; otherwise, disputes are subject to the courts of the Republic of Kazakhstan at the publisher’s location.</p>
+        </div>
+      </article>
+
+      <!-- RUSSIAN PRIVACY POLICY (iOS + Android) -->
+      <article id="privacy-ru" class="doc-card" lang="ru">
+        <div class="doc-header">
+          <span class="badge">Русский · Политика конфиденциальности (iOS и Android)</span>
+          <h2>Политика конфиденциальности</h2>
+          <p class="lead">Дата вступления в силу: 28 ноября 2026 г. (версия v1.0.1). Оператор: Попов Дмитрий Анатольевич, действующий под именем разработчика Colibri Labs (физическое лицо, г. Уральск, Республика Казахстан). Контакт по вопросам конфиденциальности и поддержки: <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a>. Публичный адрес: <a href="https://blackpirat888.github.io/Lant/" rel="noopener noreferrer">https://blackpirat888.github.io/Lant/</a>. Политика объясняет, какие данные Lant (<code>app.lant.finance</code>) хранит на вашем iPhone или Android-устройстве, что происходит при обращении в поддержку или открытии веб-страницы и какие необязательные запросы направляются внешним сервисам.</p>
+        </div>
+        <div class="legal-section">
+          <h3>1. Локальное зашифрованное хранение</h3>
+          <p>Подписки, названия сервисов, иконки, остатки, день зарплаты, списки расходов, важные сроки, настройки уведомлений и локальный статус Pro хранятся только на вашем устройстве. База SQLite зашифрована <code>SQLite3MultipleCiphers</code>, а случайный ключ шифрования хранится в защищённом системном хранилище платформы (связка ключей iOS Keychain на устройствах Apple; Android Keystore на устройствах Android с отключённым автоматическим системным облачным резервированием БД <code>allowBackup=false</code>). Для ручного переноса данных Lant предоставляет зашифрованные вашей парольной фразой файлы <code>.lantbackup</code>. У нас нет пользовательских аккаунтов, рекламных профилей, аналитических SDK или облачной базы ваших финансовых записей.</p>
+        </div>
+        <div class="legal-section">
+          <h3>2. Отсутствие удалённого доступа и письма в поддержку</h3>
+          <p>У нас нет удалённого доступа к вашей локальной базе, банковским реквизитам, SMS и пушам банков, списку контактов, GPS-геолокации телефона, рекламному идентификатору и содержимому ваших списков и подписок. Однако когда вы сами пишете на <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a>, мы получаем ваш адрес электронной почты, текст письма и приложенные вами файлы. Пожалуйста, не присылайте парольные фразы резервных копий, данные банковских карт и сканы документов, удостоверяющих личность. Переписка используется только для ответа на ваш запрос, помощи с покупкой и соблюдения требований закона и хранится лишь столько, сколько необходимо для решения вопроса и соблюдения установленных законом сроков рассмотрения претензий.</p>
+        </div>
+        <div class="legal-section">
+          <h3>3. Необязательные запросы курса валют</h3>
+          <p>При включении или обновлении курса выбранный 3-буквенный код базовой валюты отправляется по HTTPS в сервис ExchangeRate-API (<code>open.er-api.com</code>). Как при любом интернет-соединении, поставщик видит сетевой IP-адрес подключения и заголовок User-Agent приложения для доставки ответа и защиты от перегрузки. Остатки, подписки и списки Блокнота в запрос не включаются.</p>
+        </div>
+        <div class="legal-section">
+          <h3>4. Необязательный поиск города и прогноз погоды</h3>
+          <p>Поиск по встроенному списку городов работает полностью офлайн. Только когда вы явно нажимаете онлайн-поиск города, текст запроса и код языка передаются по HTTPS в сервис OpenStreetMap Nominatim (<code>nominatim.openstreetmap.org</code>). При включённой погоде округлённые координаты центра выбранного города (до 1 знака после запятой, около 11 км) передаются по HTTPS в Норвежский метеорологический институт / MET Norway (<code>api.met.no</code>) с идентифицирующим заголовком User-Agent. MET Norway уведомляет, что при прямом вызове API с устройства сетевой IP-адрес и запрошенные координаты записываются в журналы доступа в дата-центре в Осло (Норвегия) для обеспечения работы сервиса; Lant эти журналы не получает и не управляет ими. Lant никогда не запрашивает GPS-геолокацию телефона.</p>
+        </div>
+        <div class="legal-section">
+          <h3>5. Камера, Photo Picker и локальный OCR ML Kit</h3>
+          <p>Камера или системное окно выбора фото (iOS Photo Picker / Android Photo Picker) открывается только по вашему выбору для установки иконки или сканирования чека. Иконки уменьшаются до 128×128 локально на телефоне. Распознавание текста чеков выполняется локально на устройстве через Google ML Kit Text Recognition: ни фотографии чеков, ни распознанный текст не отправляются нам или в Google. При этом SDK Google ML Kit может передавать в Google технические диагностические сведения, идентификаторы установки, данные об устройстве/приложении, типы событий, числовые коды ошибок и метрики производительности API согласно <a href="https://developers.google.com/ml-kit/terms" rel="noopener noreferrer">условиям ML Kit</a> и <a href="https://developers.google.com/ml-kit/ios-data-disclosure" rel="noopener noreferrer">раскрытию данных ML Kit для iOS</a>.</p>
+        </div>
+        <div class="legal-section">
+          <h3>6. Локальные уведомления и добровольное вечернее напоминание</h3>
+          <p>Разрешение на показ уведомлений запрашивается только при планировании будущего напоминания, включении добровольного ежедневного вечернего напоминания о расходах (по умолчанию выключено в Настройках) или нажатии кнопки проверки уведомлений. Тексты напоминаний формируются и хранятся локально на устройстве и никуда не пересылаются.</p>
+        </div>
+        <div class="legal-section">
+          <h3>7. Зашифрованные бэкапы и экспорт по действию пользователя</h3>
+          <p>Файл <code>.lantbackup</code> шифруется локально алгоритмами PBKDF2-HMAC-SHA256 (210 000 итераций) и AES-256-GCM с выбранной вами парольной фразой (не менее 12 символов). Парольная фраза нигде не сохраняется и не может быть восстановлена нами. Отправка текста списка из Блокнота, Pro-экспорт CSV/JSON и PNG-карточка создаются без шифрования только по вашему явному действию, после чего к ним применяются правила выбранного вами мессенджера или хранилища.</p>
+        </div>
+        <div class="legal-section">
+          <h3>8. Покупки через Apple StoreKit и Google Play Billing</h3>
+          <p>Разовая покупка Lant Pro и её восстановление обрабатываются магазином Apple App Store (через Apple StoreKit на iOS) либо магазином Google Play (через Google Play Billing API на Android) по политике конфиденциальности соответствующего магазина. Lant проверяет и восстанавливает статус Pro через официальный API платформы и никогда не получает пароль вашего Apple ID или реквизиты вашей платёжной карты.</p>
+        </div>
+        <div class="legal-section">
+          <h3>9. Хранение и удаление данных</h3>
+          <p>Локальные записи хранятся на вашем iPhone или Android-устройстве, пока вы сами не удалите их в приложении, не очистите память приложения, не удалите Lant или не импортируете другой бэкап. Для удаления ранее отправленных нам писем поддержки напишите на <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a>. Мы не можем удалять независимые технические журналы на стороне Apple, Google, GitHub, MET Norway, OpenStreetMap или ExchangeRate-API.</p>
+        </div>
+        <div class="legal-section">
+          <h3>10. Безопасность и ваш выбор</h3>
+          <p>В приложении принудительно включён только защищённый протокол HTTPS (iOS App Transport Security и Android <code>usesCleartextTraffic=false</code>) и шифрование локальной БД. Вы можете пользоваться основным функционалом полностью офлайн, отключив курс валют и погоду и не используя сканер чеков.</p>
+        </div>
+        <div class="legal-section">
+          <h3>11. Дети</h3>
+          <p>Lant — утилита общей аудитории и не предназначена для детей младше возраста самостоятельного согласия на обработку данных по законодательству их страны.</p>
+        </div>
+        <div class="legal-section">
+          <h3>12. Правовые основания, права пользователя, трансграничная передача и веб-страница</h3>
+          <p>Платформенную редакцию Политики можно читать офлайн внутри Lant. Если вы открываете веб-версию по адресу <a href="https://blackpirat888.github.io/Lant/" rel="noopener noreferrer">https://blackpirat888.github.io/Lant/</a> или <code>/Lant/get/</code>, статические страницы предоставляет GitHub Pages: на них нет наших форм ввода, рекламных пикселей, аналитических трекеров или собственных cookie (лёгкий клиентский скрипт лишь визуально выделяет кнопку вашего магазина и при нажатии передаёт открытые метки кампании <code>utm_*</code> или <code>ct</code> в официальную ссылку App Store / Google Play), однако сам сервис GitHub в целях безопасности регистрирует IP-адреса посетителей и технические данные браузера согласно <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">GitHub Privacy Statement</a>. В рамках применимого законодательства (включая Закон РК «О персональных данных и их защите», GDPR и UK GDPR) необязательные сетевые запросы выполняются только по вашему действию для предоставления включённой функции, а письма в поддержку обрабатываются для исполнения договора, ответа на обращение и соблюдения требований закона. Мы не продаём персональные данные и не передаём их для поведенческой рекламы. Необязательные запросы к внешним API и техническая диагностика SDK могут обрабатываться за пределами Казахстана (в Норвегии у MET Norway, а также на инфраструктуре Apple, Google, GitHub, ExchangeRate-API и OpenStreetMap). В зависимости от применимого права вы вправе запросить доступ, исправление, удаление или ограничение обработки данных, которые находятся у нас (переписка поддержки), возразить против обработки и подать жалобу в уполномоченный орган по защите данных.</p>
+        </div>
+        <div class="legal-section">
+          <h3>13. Изменения и контакт</h3>
+          <p>Политика может обновляться при изменении функций или требований закона; актуальная редакция публикуется в приложении и по адресу <a href="https://blackpirat888.github.io/Lant/" rel="noopener noreferrer">https://blackpirat888.github.io/Lant/</a> с указанием новой даты вступления в силу. Контакт: <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a> (Попов Дмитрий Анатольевич, действующий под именем разработчика Colibri Labs, физическое лицо, г. Уральск, Республика Казахстан).</p>
+        </div>
+      </article>
+
+      <!-- RUSSIAN TERMS OF USE (iOS + Android) -->
+      <article id="terms-ru" class="doc-card" lang="ru">
+        <div class="doc-header">
+          <span class="badge">Русский · Условия использования (iOS и Android)</span>
+          <h2>Условия использования</h2>
+          <p class="lead">Дата вступления в силу: 28 ноября 2026 г. (версия v1.0.1). Оператор и издатель: Попов Дмитрий Анатольевич, действующий под именем разработчика Colibri Labs (физическое лицо, г. Уральск, Республика Казахстан). Контакт: <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a>. Публичный адрес документов: <a href="https://blackpirat888.github.io/Lant/" rel="noopener noreferrer">https://blackpirat888.github.io/Lant/</a>. Настоящие Условия регулируют использование мобильного приложения Lant (<code>app.lant.finance</code>) на устройствах Apple iOS и Android. Принимая Условия на стартовом экране, вы заключаете настоящее соглашение и подтверждаете, что ознакомились с Политикой конфиденциальности.</p>
+        </div>
+        <div class="legal-section">
+          <h3>1. Назначение Lant</h3>
+          <p>Lant — личный офлайн-органайзер для вручную внесённых подписок, пробных периодов, остатков, списков расходов и важных сроков. Расчёты используют ваши записи и, если требуется пересчёт валют, доступный приложению курс. Lant не подключается к банкам, не читает банковские SMS и уведомления, не проводит платежи, не отменяет сервисы от вашего имени и не проверяет фактические списания.</p>
+        </div>
+        <div class="legal-section">
+          <h3>2. Не является консультацией</h3>
+          <p>Lant — информационный арифметический инструмент, а не финансовый, инвестиционный, кредитный, страховой, бухгалтерский, юридический или налоговый консультант. «Утекает», «Свободно до зарплаты» и симуляция покупки являются расчётными оценками по вашим записям, а не финансовыми рекомендациями или гарантиями. Решения и проверка дат, цен, курсов и порядка отмены остаются на вашей ответственности.</p>
+        </div>
+        <div class="legal-section">
+          <h3>3. Обязанности пользователя</h3>
+          <p>Вы должны обладать дееспособностью для использования приложения в своей юрисдикции. Вносите точные данные, защищайте устройство и парольную фразу бэкапа и самостоятельно перепроверяйте важные сроки. Доставка напоминаний зависит от настроек телефона и операционной системы: энергосбережение, режимы фокусировки/«Не беспокоить», запрет уведомлений, смена часового пояса или обновления ОС могут задержать или заблокировать сигнал.</p>
+        </div>
+        <div class="legal-section">
+          <h3>4. Сторонние сервисы</h3>
+          <p>Названия и ссылки в офлайн-каталоге приведены для удобства. Товарные знаки принадлежат их владельцам и не означают аффилированность или одобрение. Кнопка перехода к отмене открывает в браузере ссылку из каталога или ссылку, которую вы указали сами; Lant не может удостоверить внешние сайты. Удаление или архивирование записи в Lant изменяет только ваш локальный список и не отменяет платную подписку у самого сервиса.</p>
+        </div>
+        <div class="legal-section">
+          <h3>5. Бесплатный доступ и разовая покупка Lant Pro</h3>
+          <p><strong>На iPhone / iOS (Apple App Store):</strong> Включён бессрочный бесплатный стартовый пакет без ограничения по времени, без регистрации и без привязки банковской карты: вы можете сохранить до 3 подписок, до 3 важных сроков, 1 список в Блокноте (со строками расходов) и выполнить 1 пробное распознавание чека на устройстве, а просмотр, редактирование, продление, архивирование и удаление записей, локальные напоминания, копирование/отправка списков, а также экспорт и импорт зашифрованных файлов <code>.lantbackup</code> остаются бесплатными всегда. Безлимитное добавление записей и списков, неограниченное распознавание чеков (OCR), экспорт CSV/JSON и годовая карточка открываются разовой непотребляемой покупкой Lant Pro в Apple App Store.<br>
+          <strong>На Android (Google Play):</strong> Первые семь (7) дней с момента первого запуска предоставляется полный бесплатный доступ ко всем функциям без привязки банковской карты и без автосписания по окончании семи дней. С восьмого дня просмотр, редактирование, продление, архивирование и удаление уже созданных записей, работа напоминаний, копирование/отправка списков и зашифрованные резервные копии <code>.lantbackup</code> остаются бесплатными всегда, а добавление новых записей, распознавание чеков (OCR), экспорт CSV/JSON и годовая карточка открываются разовой непотребляемой покупкой Lant Pro в Google Play.<br>
+          На обеих платформах Lant Pro не имеет регулярной абонентской платы; локальная цена, налоги, правила возврата и восстановления покупок определяются правилами Apple App Store или Google Play соответственно.</p>
+        </div>
+        <div class="legal-section">
+          <h3>6. Сетевые функции, сторонние API и атрибуция</h3>
+          <p>Курс валют, онлайн-поиск города и прогноз погоды необязательны. Данные курсов предоставляются ExchangeRate-API (<a href="https://www.exchangerate-api.com" rel="noopener noreferrer">https://www.exchangerate-api.com</a>). Прогноз температуры предоставляется Норвежским метеорологическим институтом (MET Norway, <a href="https://api.met.no" rel="noopener noreferrer">https://api.met.no</a>) без изменений данных по лицензии Creative Commons Attribution 4.0 International — CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">https://creativecommons.org/licenses/by/4.0/</a>). Онлайн-поиск города по явному запросу пользователя выполняется через OpenStreetMap Nominatim (© участники OpenStreetMap, <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">https://www.openstreetmap.org/copyright</a>, лицензия ODbL). Указанные поставщики не одобряют и не спонсируют Lant. Разовая покупка Lant Pro не гарантирует, что бесплатные сторонние источники останутся доступными, неизменными или точными; при перебоях или закрытии внешнего источника необязательные курс и погода могут показывать кэш или прекратить обновление, что не является недостатком приложения или разовой покупки.</p>
+        </div>
+        <div class="legal-section">
+          <h3>7. Допустимое использование</h3>
+          <p>Не нарушайте работу приложения, не распространяйте через него незаконный контент и не нарушайте права третьих лиц. Обратный инжиниринг запрещён, кроме случаев, прямо разрешённых законом. Данные и изображения, которые вы добавляете, остаются вашими.</p>
+        </div>
+        <div class="legal-section">
+          <h3>8. Интеллектуальная собственность и лицензия магазина</h3>
+          <p>Приложение, визуальная идентичность и исходный код Lant охраняются законом. Вам предоставляется ограниченная, личная, неисключительная и непередаваемая лицензия на использование приложения на устройствах марки Apple, которыми вы владеете или управляете, согласно правилам использования Apple App Store (для версии из Apple App Store с учётом обязательных положений стандартного лицензионного соглашения Apple Standard EULA, где применимо) либо на устройствах Android согласно правилам Google Play (для версии из Google Play).</p>
+        </div>
+        <div class="legal-section">
+          <h3>9. Отказ от гарантий и ограничение ответственности</h3>
+          <p>Приложение предоставляется «как есть» и «при доступности». Мы не можем восстановить забытую парольную фразу от файла <code>.lantbackup</code>. В максимально разрешённом законом объёме исключаются подразумеваемые гарантии и ответственность за пропущенные списания, неотменённые триалы, упущенную выгоду, решения на основе оценок, сбои сторонних API и потерю данных из-за незащищённого устройства или забытой парольной фразы. Там, где закон допускает ограничение, совокупная ответственность по приложению ограничена суммой, уплаченной вами за Lant Pro за двенадцать (12) месяцев до претензии, либо 10 долларами США, если оплата не производилась. Ничто в Условиях не исключает и не ограничивает ответственность, которую нельзя ограничить по закону, включая обязательные права потребителя.</p>
+        </div>
+        <div class="legal-section">
+          <h3>10. Изменения и прекращение</h3>
+          <p>Вы можете прекратить использование и удалить приложение вместе с локальными данными в любой момент. Мы можем обновлять приложение и Условия; существенные изменения будут показаны в приложении с новой датой.</p>
+        </div>
+        <div class="legal-section">
+          <h3>11. Контакт</h3>
+          <p>Вопросы поддержки и права: <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a>. Издатель: Попов Дмитрий Анатольевич, действующий под именем разработчика Colibri Labs (физическое лицо, г. Уральск, Республика Казахстан). Официальная страница документов: <a href="https://blackpirat888.github.io/Lant/" rel="noopener noreferrer">https://blackpirat888.github.io/Lant/</a>.</p>
+        </div>
+        <div class="legal-section">
+          <h3>12. Применимое право и споры</h3>
+          <p>Настоящие Условия регулируются законодательством Республики Казахстан с сохранением обязательных гарантий защиты прав потребителей, предусмотренных правом страны вашего обычного проживания. Претензию или обращение можно направить на <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a> (мы стремимся дать мотивированный ответ в разумный срок до 30 дней либо в более короткий срок, если он установлен законом, включая Закон РК «О защите прав потребителей»). Направление письма не ограничивает ваше право обратиться в уполномоченный орган по защите прав потребителей или в суд, доступный вам по применимому императивному закону; в остальных случаях споры подлежат рассмотрению в судах Республики Казахстан по месту нахождения издателя.</p>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <p>© 2026 Colibri Labs (Dmitriy Popov · Uralsk, Republic of Kazakhstan) · <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a></p>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      // Configure App Store IDs once Apple App Store listing is live (Dec 2026):
+      var CONFIG = {
+        androidPackage: "app.lant.finance",
+        iosAppId: "",          // Example after ASC creation: "6739000000"
+        iosProviderToken: "",  // Example from App Store Connect Analytics -> Campaign Links: "12800000"
+        iosFallbackAnchor: "#ios-release-note"
+      };
+
+      var params = new URLSearchParams(window.location.search);
+      var ua = navigator.userAgent || "";
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/i.test(ua);
+
+      // Language selection: explicit ?lang=ru|en wins, otherwise browser preference (no geo-IP redirect, no cookies)
+      var explicitLang = (params.get("lang") || "").toLowerCase();
+      var navLang = (navigator.language || "").toLowerCase();
+      var activeLang = explicitLang === "ru" ? "ru" : (explicitLang === "en" ? "en" : (navLang.indexOf("ru") === 0 || navLang.indexOf("kk") === 0 ? "ru" : "en"));
+
+      function applyLang(lang) {
+        activeLang = lang;
+        document.documentElement.setAttribute("lang", lang);
+        var enNodes = document.querySelectorAll("[data-lang='en']");
+        var ruNodes = document.querySelectorAll("[data-lang='ru']");
+        for (var i = 0; i < enNodes.length; i++) {
+          enNodes[i].hidden = (lang !== "en");
+        }
+        for (var j = 0; j < ruNodes.length; j++) {
+          ruNodes[j].hidden = (lang !== "ru");
+        }
+        var btnEn = document.getElementById("lang-en");
+        var btnRu = document.getElementById("lang-ru");
+        if (btnEn && btnRu) {
+          btnEn.setAttribute("aria-current", lang === "en" ? "true" : "false");
+          btnRu.setAttribute("aria-current", lang === "ru" ? "true" : "false");
+          var nextEn = new URLSearchParams(window.location.search);
+          nextEn.set("lang", "en");
+          btnEn.href = window.location.pathname + "?" + nextEn.toString() + window.location.hash;
+          var nextRu = new URLSearchParams(window.location.search);
+          nextRu.set("lang", "ru");
+          btnRu.href = window.location.pathname + "?" + nextRu.toString() + window.location.hash;
+        }
+      }
+
+      // Build clean store links preserving campaign attribution without third-party trackers or cookies
+      var src = params.get("utm_source") || params.get("src") || "";
+      var med = params.get("utm_medium") || params.get("med") || "web_router";
+      var cmp = params.get("utm_campaign") || params.get("ct") || params.get("story") || "";
+      var cnt = params.get("utm_content") || params.get("story") || "";
+      var listing = params.get("listing") || "";
+
+      var playUrl = "https://play.google.com/store/apps/details?id=" + encodeURIComponent(CONFIG.androidPackage);
+      if (/^[a-z0-9._~-]+$/.test(listing)) {
+        playUrl += "&listing=" + encodeURIComponent(listing);
+      }
+      var refParts = [];
+      if (src) refParts.push("utm_source=" + encodeURIComponent(src));
+      if (med && (src || cmp || cnt)) refParts.push("utm_medium=" + encodeURIComponent(med));
+      if (cmp) refParts.push("utm_campaign=" + encodeURIComponent(cmp));
+      if (cnt) refParts.push("utm_content=" + encodeURIComponent(cnt));
+      if (refParts.length > 0) {
+        playUrl += "&referrer=" + encodeURIComponent(refParts.join("&"));
+      }
+
+      var iosUrl = CONFIG.iosFallbackAnchor;
+      if (CONFIG.iosAppId) {
+        iosUrl = "https://apps.apple.com/app/apple-store/id" + encodeURIComponent(CONFIG.iosAppId);
+        var iosParams = [];
+        if (CONFIG.iosProviderToken) iosParams.push("pt=" + encodeURIComponent(CONFIG.iosProviderToken));
+        var ctVal = (params.get("ct") || cmp || cnt || src || "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40);
+        if (ctVal) iosParams.push("ct=" + encodeURIComponent(ctVal));
+        iosParams.push("mt=8");
+        iosUrl += "?" + iosParams.join("&");
+      }
+
+      var playLinks = document.querySelectorAll(".js-play-link");
+      for (var p = 0; p < playLinks.length; p++) {
+        playLinks[p].href = playUrl;
+      }
+      var iosLinks = document.querySelectorAll(".js-ios-link");
+      for (var k = 0; k < iosLinks.length; k++) {
+        iosLinks[k].href = iosUrl;
+        if (CONFIG.iosAppId) {
+          iosLinks[k].setAttribute("target", "_blank");
+          iosLinks[k].setAttribute("rel", "noopener noreferrer");
+        }
+      }
+
+      // Highlight matching store card and order gently WITHOUT hiding the other OS or auto-redirecting
+      var fork = document.getElementById("store-fork");
+      var iosCard = document.getElementById("card-ios");
+      var androidCard = document.getElementById("card-android");
+      if (fork && iosCard && androidCard) {
+        if (isIOS) {
+          iosCard.classList.add("is-recommended");
+          iosCard.style.order = "1";
+          androidCard.style.order = "2";
+        } else if (isAndroid) {
+          androidCard.classList.add("is-recommended");
+          androidCard.style.order = "1";
+          iosCard.style.order = "2";
+        }
+      }
+
+      // If URL hash directly points to a Russian legal section, show RU switcher highlight cleanly
+      if (window.location.hash === "#privacy-ru" || window.location.hash === "#terms-ru" || window.location.hash === "#faq-ru") {
+        applyLang("ru");
+      } else if (window.location.hash === "#privacy" || window.location.hash === "#terms" || window.location.hash === "#faq") {
+        if (!explicitLang) applyLang("en");
+        else applyLang(activeLang);
+      } else {
+        applyLang(activeLang);
+      }
+    })();
+  </script>
 </body>
 </html>

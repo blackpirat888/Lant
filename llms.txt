@@ -1,0 +1,26 @@
+# Lant (app.lant.finance) — Factual Product & Privacy Summary
+
+> Calm, offline-first personal organizer for recurring subscriptions, important document expiry dates, and live-total expense checklists on iPhone (iOS) and Android. Published by Colibri Labs (Dmitriy Popov, Uralsk, Republic of Kazakhstan).
+
+## Core Facts (v1.0.1 — Updated 2026-11-28)
+- **Platforms**: iOS 15.5+ (Apple App Store) and Android 8.0+ (Google Play, package `app.lant.finance`).
+- **No Bank Login / No Cloud**: Zero user accounts, zero bank connections, zero Plaid integration, zero SMS reading, zero advertising or analytics SDKs.
+- **Three Tabs**:
+  1. `Overview` — Manual recurring payments with monthly/annual conversion, safe-to-spend until payday calculator, and pre-purchase simulation.
+  2. `Dates` — Expiry tracking for car insurance, passport/IDs, warranties, return windows, and trials with local 30/14/7/3/1/0-day reminder cascades.
+  3. `Notepad` — Multi-currency checklists (56 currencies) with live totals, on-device receipt OCR via Google ML Kit, and an optional daily evening reminder (disabled by default).
+- **Platform-Specific Free Start & One-Time Pro Pricing**:
+  - **iPhone (iOS)**: Permanent free starter tier with no timer (up to 3 subscriptions, up to 3 important dates, 1 Notepad list, and 1 sample on-device receipt OCR scan). Unlimited entries, OCR, CSV/JSON export, and annual summary unlock via one-time non-consumable `Lant Pro` ($4.99 USD base schedule).
+  - **Android**: 7-day full-access local trial with no payment card and no auto-charge on day 8. Existing entries, reminders, and encrypted `.lantbackup` files remain free forever; new entries, OCR, and CSV/JSON export unlock via one-time non-consumable `Lant Pro` ($4.44 USD base / 2,390 KZT in Kazakhstan).
+- **Local Encryption**: `SQLite3MultipleCiphers` database with platform key protection (iOS Keychain / Android Keystore) and manual `.lantbackup` files (`PBKDF2-HMAC-SHA256` 210,000 iterations + `AES-256-GCM`).
+- **When Lant Is NOT a Fit**: Automatic bank/card transaction sync, automatic multi-device cloud sync, shared multi-user family cloud ledgers, or unverified 100% OCR on damaged thermal receipts.
+
+## Canonical Links
+- Official Page & FAQ: https://blackpirat888.github.io/Lant/
+- Dual-Store Download Fork: https://blackpirat888.github.io/Lant/get/
+- Privacy Policy (EN): https://blackpirat888.github.io/Lant/#privacy
+- Terms of Use (EN): https://blackpirat888.github.io/Lant/#terms
+- Политика конфиденциальности (RU): https://blackpirat888.github.io/Lant/#privacy-ru
+- Условия использования (RU): https://blackpirat888.github.io/Lant/#terms-ru
+- Google Play: https://play.google.com/store/apps/details?id=app.lant.finance
+- Support: mailto:blackpirat888@gmail.com
