@@ -446,6 +446,48 @@
       .store-fork, .pillars { grid-template-columns: 1fr; }
       header.hero, .doc-card { padding: 20px 18px; }
     }
+
+    html[lang="ru"] .cl-en, html:not([lang="ru"]) .cl-ru { display: none !important; }
+    .cl-hub-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 12px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700; text-decoration: none !important;
+      color: var(--teal); background: var(--teal-soft);
+      border: 1px solid var(--border); transition: opacity 0.15s ease;
+    }
+    .cl-hub-pill:hover { opacity: 0.88; }
+    .cl-eco {
+      margin: 26px 0 18px; padding: 22px; border-radius: 20px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    }
+    .cl-eco-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .cl-eco-kicker {
+      font-size: 0.74rem; font-weight: 750; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--teal); display: block; margin-bottom: 3px;
+    }
+    .cl-eco-title { margin: 0; font-size: 1.18rem; line-height: 1.28; color: var(--text); }
+    .cl-eco-cta {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 16px; border-radius: 12px; font-size: 0.88rem; font-weight: 700;
+      text-decoration: none !important; color: #FFFFFF !important; background: var(--teal);
+      white-space: nowrap;
+    }
+    .cl-eco-cta:hover { opacity: 0.92; }
+    .cl-eco-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .cl-eco-card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 14px; border-radius: 14px; text-decoration: none !important;
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--text);
+    }
+    .cl-eco-card:hover { border-color: var(--teal); }
+    .cl-eco-card strong { font-size: 0.96rem; color: var(--text); display: block; margin-bottom: 4px; }
+    .cl-eco-card span { font-size: 0.85rem; line-height: 1.45; color: var(--muted); display: block; }
+    .cl-eco-tag { margin-top: 8px; font-size: 0.76rem; font-weight: 700; color: var(--teal); display: inline-block; }
+    @media (max-width: 700px) { .cl-eco-grid { grid-template-columns: 1fr; } }
+
   </style>
 </head>
 <body>
@@ -454,7 +496,7 @@
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">L</span>
         <span class="brand-name">Lant</span>
-        <span class="studio-pill">Colibri Labs · v1.0.1</span>
+        <span class="studio-pill">Colibri Labs · v1.0.1</span> <a class="cl-hub-pill" href="https://blackpirat888.github.io/" target="_blank" rel="noopener"><span class="cl-en">All Colibri Tools · 8 ↗</span><span class="cl-ru">Все проекты · 8 ↗</span></a>
       </div>
       <div class="lang-switch" role="navigation" aria-label="Language switcher">
         <a id="lang-en" href="?lang=en" aria-current="true">EN</a>
@@ -957,6 +999,51 @@
         </div>
       </article>
     </main>
+
+    <aside class="cl-eco" aria-label="Colibri Labs Ecosystem">
+  <div class="cl-eco-top">
+    <div>
+      <span class="cl-eco-kicker">
+        <span class="cl-en">COLIBRI LABS · 100% OFFLINE-FIRST ECOSYSTEM</span>
+        <span class="cl-ru">COLIBRI LABS · ЭКОСИСТЕМА АВТОНОМНЫХ УТИЛИТ</span>
+      </span>
+      <h2 class="cl-eco-title">
+        <span class="cl-en">Explore Other Privacy-First Tools by Colibri Labs</span>
+        <span class="cl-ru">Другие офлайн-инструменты студии Colibri Labs</span>
+      </h2>
+    </div>
+    <a class="cl-eco-cta" href="https://blackpirat888.github.io/" target="_blank" rel="noopener">
+      <span class="cl-en">All 8 Colibri Labs Projects →</span>
+      <span class="cl-ru">Все 8 проектов Colibri Labs →</span>
+    </a>
+  </div>
+  <div class="cl-eco-grid">
+    <a class="cl-eco-card" href="https://blackpirat888.github.io/StencilScale/" target="_blank" rel="noopener">
+      <div>
+        <strong>StencilScale 1:1</strong>
+        <span class="cl-en">True 1:1 stencils, 10s printer kx/ky calibration &amp; tiled PDF up to 6×6 sheets.</span>
+        <span class="cl-ru">Трафареты и лекала 1:1, калибровка принтера за 10 с и сшивка до 6×6 листов.</span>
+      </div>
+      <b class="cl-eco-tag"><span class="cl-en">Live on App Store ↗</span><span class="cl-ru">В App Store ↗</span></b>
+    </a>
+    <a class="cl-eco-card" href="https://blackpirat888.github.io/CakeStencil/" target="_blank" rel="noopener">
+      <div>
+        <strong>CakeStencil 1:1</strong>
+        <span class="cl-en">1:1 cookie batches, curved cake arcs, Lambeth strips &amp; multi-pan recipe scaler.</span>
+        <span class="cl-ru">Именные пряники 1:1, дуги на торт, лента Lambeth и пересчёт теста и крема.</span>
+      </div>
+      <b class="cl-eco-tag"><span class="cl-en">Free Web Studio ($0) ↗</span><span class="cl-ru">Веб-студия ($0) ↗</span></b>
+    </a>
+    <a class="cl-eco-card" href="https://blackpirat888.github.io/OnSitePair/" target="_blank" rel="noopener">
+      <div>
+        <strong>OnSite Pair</strong>
+        <span class="cl-en">Offline Before/After angle-matched photo proof &amp; client-signed SHA-256 PDF acts.</span>
+        <span class="cl-ru">Фотофиксация «До/После» с совмещением ракурса и подписанный PDF-акт приёмки.</span>
+      </div>
+      <b class="cl-eco-tag"><span class="cl-en">App + Free 4:5 Tool ↗</span><span class="cl-ru">Приложение + 4:5 фото ↗</span></b>
+    </a>
+  </div>
+</aside>
 
     <footer>
       <p>© 2026 Colibri Labs (Dmitriy Popov · Uralsk, Republic of Kazakhstan) · <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a></p>
