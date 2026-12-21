@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lant — 无需绑定银行的离线订阅、到期日与预算清单管家 | Colibri Labs</title>
+  <meta name="description" content="适用于 iPhone 与 Android 的平静离线优先个人管家：追踪周期订阅、证件保险到期提醒级联与实时汇总收据清单。无需银行登录、无月费——一次性买断 Pro。">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E6B5E'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='34' fill='%23FFFFFF'%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="canonical" href="https://blackpirat888.github.io/Lant/zh/">
+  <link rel="alternate" hreflang="en" href="https://blackpirat888.github.io/Lant/">
+  <link rel="alternate" hreflang="ru" href="https://blackpirat888.github.io/Lant/ru/">
+  <link rel="alternate" hreflang="de" href="https://blackpirat888.github.io/Lant/de/">
+  <link rel="alternate" hreflang="es" href="https://blackpirat888.github.io/Lant/es/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://blackpirat888.github.io/Lant/zh/">
+  <link rel="alternate" hreflang="ja" href="https://blackpirat888.github.io/Lant/ja/">
+  <link rel="alternate" hreflang="ko" href="https://blackpirat888.github.io/Lant/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://blackpirat888.github.io/Lant/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lant · Colibri Labs">
+  <meta property="og:title" content="Lant — 无需连接银行账户的离线订阅与重要日期管家">
+  <meta property="og:description" content="本地加密追踪年度订阅总额、30/14/7/3/1/0天证件到期提醒与设备端小票 OCR 识别，一次买断终身使用。">
+  <meta property="og:url" content="https://blackpirat888.github.io/Lant/zh/">
+  <meta property="og:image" content="https://blackpirat888.github.io/Lant/assets/og-cover.png">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lant — 无需连接银行账户的离线订阅与重要日期管家">
+  <meta name="twitter:description" content="本地加密追踪年度订阅总额、30/14/7/3/1/0天证件到期提醒与设备端小票 OCR 识别，一次买断终身使用。">
+  <meta name="twitter:image" content="https://blackpirat888.github.io/Lant/assets/og-cover.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://blackpirat888.github.io/Lant/#software",
+      "name": "Lant",
+      "alternateName": "Lant — 无需连接银行账户的离线订阅与重要日期管家",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "iOS 15.5+, Android 8.0+",
+      "softwareVersion": "1.0.2",
+      "inLanguage": "zh-Hans",
+      "availableLanguage": [
+        "en",
+        "ru",
+        "de",
+        "es",
+        "zh-Hans",
+        "ja",
+        "ko"
+      ],
+      "dateModified": "2026-12-21",
+      "url": "https://blackpirat888.github.io/Lant/zh/",
+      "image": "https://blackpirat888.github.io/Lant/assets/og-cover.png",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=app.lant.finance",
+      "author": {
+        "@type": "Organization",
+        "name": "Colibri Labs",
+        "url": "https://blackpirat888.github.io/",
+        "founder": {
+          "@type": "Person",
+          "name": "Dmitriy Popov"
+        },
+        "email": "blackpirat888@gmail.com"
+      },
+      "description": "适用于 iPhone 与 Android 的平静离线优先个人管家：追踪周期订阅、证件保险到期提醒级联与实时汇总收据清单。无需银行登录、无月费——一次性买断 Pro。",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Lant for iPhone (Free Starter Tier + One-Time Pro)",
+          "price": "4.99",
+          "priceCurrency": "USD",
+          "category": "OneTimePurchase"
+        },
+        {
+          "@type": "Offer",
+          "name": "Lant for Android (7-Day Full Access + One-Time Pro)",
+          "price": "4.44",
+          "priceCurrency": "USD",
+          "category": "OneTimePurchase",
+          "url": "https://play.google.com/store/apps/details?id=app.lant.finance"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://blackpirat888.github.io/Lant/zh/#faq-schema",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Lant 会连接银行账户、Plaid 或读取手机短信吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "绝不会。Lant 没有任何银行接口、Plaid SDK、短信/通知读取权限或云端账号。本地数据库中只有您亲自录入或从小票扫描的记录。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么 iOS 和 Android 的免费起步规则不同？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "两个平台均采用透明无套路设计：iPhone 提供无时间限制的永久免费起步版（3项订阅、3个日期、1份清单、1次OCR体验），Android 提供无需绑卡的 7 天全功能体验。两端解锁 Lant Pro 均为一次性买断。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "没有云同步，更换新手机时如何迁移数据？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "在应用“设置 → 备份”中导出使用您自设口令（12位以上，本地 PBKDF2-HMAC-SHA256 210,000 次迭代 + AES-256-GCM 加密）保护的 .lantbackup 文件，再在新 iPhone 或 Android 上导入即可。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "小票 OCR 扫描会把收据照片上传到云端吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。文字识别通过设备端 Google ML Kit Text Recognition 本地运行，照片与识别文本均不会上传至服务器。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "什么情况下不建议选择 Lant？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "如果您需要银行流水自动同步、多端实时云同步或多人共享云端家庭账本，Lant 并非为此设计。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --bg: #FAFAF7;
+      --surface: #FFFFFF;
+      --surface-alt: #F3F5F2;
+      --border: #E2E6E1;
+      --text: #222831;
+      --muted: #525B66;
+      --teal: #1E6B5E;
+      --teal-strong: #155247;
+      --teal-soft: rgba(30, 107, 94, 0.11);
+      --amber-text: #7A5007;
+      --amber-border: #D9A441;
+      --amber-soft: rgba(217, 164, 65, 0.16);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1B2028;
+        --surface: #242B37;
+        --surface-alt: #1E2530;
+        --border: #364052;
+        --text: #F3F5F7;
+        --muted: #B2BAC7;
+        --teal: #54B2A0;
+        --teal-strong: #6AC4B3;
+        --teal-soft: rgba(84, 178, 160, 0.16);
+        --amber-text: #E5B454;
+        --amber-border: #C89636;
+        --amber-soft: rgba(229, 180, 84, 0.16);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; padding: 0;
+      background-color: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px; line-height: 1.64;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 940px; margin: 0 auto; padding: 26px 20px 72px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px; margin-bottom: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; text-decoration: none !important; color: var(--text); }
+    .brand-mark {
+      width: 35px; height: 35px; border-radius: 10px;
+      background: var(--teal); color: #FFFFFF;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em;
+    }
+    .brand-name { font-size: 1.32rem; font-weight: 750; letter-spacing: -0.02em; color: var(--text); }
+    .studio-pill {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      background: var(--amber-soft); color: var(--amber-text);
+      font-size: 0.78rem; font-weight: 650;
+    }
+    .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .cl-hub-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 12px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700; text-decoration: none !important;
+      color: var(--teal); background: var(--teal-soft);
+      border: 1px solid var(--border); transition: opacity 0.15s ease; white-space: nowrap;
+    }
+    .cl-hub-pill:hover { opacity: 0.88; }
+    .lang-switch {
+      display: inline-flex; flex-wrap: wrap; gap: 3px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px;
+    }
+    .lang-switch a, .lang-switch button {
+      border: 0; background: transparent; font-family: inherit;
+      padding: 5px 10px; border-radius: 999px; text-decoration: none !important;
+      font-size: 0.81rem; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .lang-switch a:hover, .lang-switch button:hover { color: var(--text); }
+    .lang-switch a[aria-current="page"], .lang-switch button.active {
+      background: var(--teal); color: #FFFFFF;
+    }
+    header.hero {
+      background-color: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 30px 28px 26px; margin-bottom: 24px;
+    }
+    .hero h1 {
+      margin: 0 0 12px; font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+      line-height: 1.2; letter-spacing: -0.025em;
+    }
+    .hero-answer { margin: 0 0 22px; color: var(--muted); font-size: 1.01rem; max-width: 74ch; }
+    .store-fork {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px; margin-bottom: 18px;
+    }
+    .store-card {
+      background: var(--surface-alt); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .store-card.is-recommended {
+      border-color: var(--teal); box-shadow: 0 0 0 2px var(--teal-soft);
+    }
+    .rec-tag {
+      display: none; font-size: 0.75rem; font-weight: 700;
+      color: var(--teal); text-transform: uppercase;
+      letter-spacing: 0.04em; margin-bottom: 4px;
+    }
+    .store-card.is-recommended .rec-tag { display: inline-block; }
+    .store-title { margin: 0 0 6px; font-size: 1.08rem; font-weight: 700; }
+    .store-terms { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+    .store-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 12px 16px; border-radius: 12px;
+      background: var(--teal); color: #FFFFFF !important;
+      text-decoration: none !important; font-weight: 700; font-size: 0.95rem;
+      transition: opacity 0.15s ease; border: 0; cursor: pointer; font-family: inherit;
+    }
+    .store-btn.secondary {
+      background: transparent; color: var(--teal) !important;
+      border: 1.5px solid var(--teal);
+    }
+    .store-btn:hover { opacity: 0.9; }
+    .release-note {
+      margin: 0 0 16px; padding: 11px 14px; border-radius: 12px;
+      background: var(--amber-soft); border-left: 3px solid var(--amber-border);
+      color: var(--amber-text); font-size: 0.88rem;
+    }
+    nav.jump-nav {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      padding-top: 14px; border-top: 1px solid var(--border);
+    }
+    nav.jump-nav a {
+      display: inline-block; padding: 6px 12px; border-radius: 10px;
+      background: var(--teal-soft); color: var(--teal);
+      text-decoration: none; font-size: 0.87rem; font-weight: 650;
+    }
+    nav.jump-nav a:hover { text-decoration: underline; }
+    .doc-card {
+      background-color: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 28px; margin-bottom: 24px;
+    }
+    .doc-header { border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 18px; }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 8px;
+      background: var(--teal-soft); color: var(--teal);
+      font-size: 0.76rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; margin-bottom: 8px;
+    }
+    .doc-header h2 { margin: 2px 0 8px; font-size: 1.4rem; line-height: 1.28; }
+    .lead { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .pillars {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px; margin-top: 14px;
+    }
+    .pillar {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px;
+    }
+    .pillar h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .pillar p { margin: 0; font-size: 0.91rem; color: var(--muted); }
+    .spec-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.92rem; }
+    .spec-table th, .spec-table td {
+      text-align: left; padding: 10px 12px;
+      border-bottom: 1px solid var(--border); vertical-align: top;
+    }
+    .spec-table th { color: var(--muted); font-weight: 650; font-size: 0.84rem; }
+    .fit-box {
+      margin-top: 18px; padding: 16px 18px; border-radius: 14px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+    }
+    .fit-box h3 { margin: 0 0 8px; font-size: 1rem; }
+    .fit-box ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 0.92rem; }
+    .guide-callout {
+      margin-top: 18px; padding: 18px 20px; border-radius: 15px;
+      background: var(--teal-soft); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .guide-callout-kicker {
+      font-size: 0.73rem; font-weight: 750; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 3px;
+    }
+    .guide-callout h3 { margin: 0 0 4px; font-size: 1.05rem; }
+    .guide-callout p { margin: 0; font-size: 0.9rem; color: var(--muted); max-width: 58ch; }
+    .guide-btn {
+      display: inline-flex; align-items: center; padding: 10px 16px;
+      border-radius: 11px; background: var(--teal); color: #FFFFFF !important;
+      font-weight: 700; font-size: 0.89rem; text-decoration: none !important; white-space: nowrap;
+      border: 0; cursor: pointer; font-family: inherit;
+    }
+    .legal-section { margin-top: 18px; }
+    .legal-section h3 { margin: 0 0 6px; font-size: 1.04rem; font-weight: 650; }
+    .legal-section p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    a { color: var(--teal); word-break: break-word; }
+    .cl-eco {
+      margin: 26px 0 18px; padding: 22px; border-radius: 20px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    }
+    .cl-eco-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .cl-eco-kicker {
+      font-size: 0.74rem; font-weight: 750; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--teal); display: block; margin-bottom: 3px;
+    }
+    .cl-eco-title { margin: 0; font-size: 1.16rem; line-height: 1.28; color: var(--text); }
+    .cl-eco-cta {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 16px; border-radius: 12px; font-size: 0.88rem; font-weight: 700;
+      text-decoration: none !important; color: #FFFFFF !important; background: var(--teal);
+      white-space: nowrap;
+    }
+    .cl-eco-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .cl-eco-card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 14px; border-radius: 14px; text-decoration: none !important;
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--text);
+    }
+    .cl-eco-card:hover { border-color: var(--teal); }
+    .cl-eco-card strong { font-size: 0.96rem; color: var(--text); display: block; margin-bottom: 4px; }
+    .cl-eco-card span { font-size: 0.85rem; line-height: 1.45; color: var(--muted); display: block; }
+    .cl-eco-tag { margin-top: 8px; font-size: 0.76rem; font-weight: 700; color: var(--teal); display: inline-block; }
+    footer { text-align: center; color: var(--muted); font-size: 0.88rem; padding-top: 12px; }
+    @media (max-width: 700px) {
+      .store-fork, .pillars, .cl-eco-grid { grid-template-columns: 1fr; }
+      header.hero, .doc-card { padding: 20px 18px; }
+    }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span class="brand-name">Lant</span>
+        <span class="studio-pill">Colibri Labs · v1.0.2</span>
+      </div>
+      <div class="top-right">
+        <a class="cl-hub-pill" href="https://blackpirat888.github.io/" target="_blank" rel="noopener">全部应用 ↗</a>
+        <nav class="lang-switch" aria-label="Language switcher"><a class="js-lang-pill" href="../" hreflang="en">EN</a><a class="js-lang-pill" href="../ru/" hreflang="ru">RU</a><a class="js-lang-pill" href="../de/" hreflang="de">DE</a><a class="js-lang-pill" href="../es/" hreflang="es">ES</a><a class="js-lang-pill" href="../zh/" hreflang="zh-Hans" aria-current="page">中文</a><a class="js-lang-pill" href="../ja/" hreflang="ja">日本語</a><a class="js-lang-pill" href="../ko/" hreflang="ko">한국어</a></nav>
+      </div>
+    </div>
+
+    <header id="get" class="hero">
+      <h1>无需绑定银行的离线订阅与重要到期日管家</h1>
+      <p class="hero-answer">Lant 是一款专为 iPhone 与 Android 打造的安静型手动个人管家，用于管理周期性扣费订阅、重要证件/合同截止日以及实时汇总支出清单。无需注册账号、无需银行密码、无 Plaid/开放银行连接、绝不读取短信。所有记录保存在本地加密 SQLite 数据库中，纸质小票直接在手机端离线识别，且 <strong>Lant Pro 为一次性买断</strong> —— 绝不变成另一笔月度订阅。</p>
+
+      <div id="store-fork" class="store-fork">
+        <div id="card-ios" class="store-card">
+          <div>
+            <div class="rec-tag">已识别设备：iPhone / iPad</div>
+            <h2 class="store-title">Lant iPhone 版 (iOS)</h2>
+            <p class="store-terms"><strong>永久免费起步版（无倒计时）：</strong>最多保存 3 项订阅、3 个重要日期、1 份记事清单及 1 次本地小票 OCR 体验。终身完整版 Pro：<strong>$4.99 一次性买断</strong>。</p>
+          </div>
+          <div>
+            <a class="store-btn secondary js-ios-link" href="#ios-release-note">App Store · 审核中</a>
+          </div>
+        </div>
+
+        <div id="card-android" class="store-card">
+          <div>
+            <div class="rec-tag">已识别设备：Android</div>
+            <h2 class="store-title">Lant Android 版</h2>
+            <p class="store-terms"><strong>7 天全功能免费体验（无需绑卡）</strong>，第 8 天绝不自动扣费。已有记录、本地提醒与加密备份永久免费；新增记录与无限 OCR 仅需 <strong>$4.44 一次性买断</strong>。</p>
+          </div>
+          <div>
+            <a class="store-btn js-play-link" href="https://play.google.com/store/apps/details?id=app.lant.finance" target="_blank" rel="noopener noreferrer">前往 Google Play 下载</a>
+          </div>
+        </div>
+      </div>
+
+      <p id="ios-release-note" class="release-note"><strong>2026年12月发布状态：</strong>Lant Android 版已在 <strong>Google Play 正式上架</strong> (v1.0.2)，iPhone 版正在 Apple App Store 审核中。双平台入口在任何设备上均公开可见，零强制跳转、零 Cookie、零广告追踪像素。</p>
+
+      <nav class="jump-nav" aria-label="Page sections">
+        <a href="#product">功能与安全架构</a>
+        <a href="./manual-renewal-reminders/">手动续费提醒指南</a>
+        <a href="#faq">常见问题</a>
+        <a href="#privacy">隐私说明</a>
+        <a href="#terms">使用条款</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="product" class="doc-card">
+        <div class="doc-header">
+          <span class="badge">产品架构与本地加密 · v1.0.2</span>
+          <h2>用三个平静的标签页，替代银行同步与焦虑的红点警报</h2>
+          <p class="lead">应用包名：<code>app.lant.finance</code> · 本地加密 SQLite + 可选每日晚间记账提醒（默认关闭）+ 年度支出汇总 PNG 分享卡。</p>
+        </div>
+        <div class="pillars">
+          <div class="pillar"><h3>1. 概览 Overview（订阅追踪）</h3><p>并排查看月度与年度订阅总额，实时计算“发薪日前安全可支配余额”，并在消费前模拟购买影响——全程零银行密码。</p></div>
+          <div class="pillar"><h3>2. 日期 Dates（级联到期提醒）</h3><p>追踪车险、护照/身份证换领、保修期、退货窗口与免费试用截止日，提供本地 30 / 14 / 7 / 3 / 1 / 0 天多级提醒。</p></div>
+          <div class="pillar"><h3>3. 记事本 Notepad（实时清单与OCR）</h3><p>支持 56 种货币的装修、旅行或采购预算清单，实时累加总额，并通过设备端 Google ML Kit 离线识别小票明细。</p></div>
+        </div>
+
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>对比项</th>
+              <th>iPhone (iOS)</th>
+              <th>Android (Google Play 已上架)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>免费体验方式</strong></td><td>永久免费起步档（无时间限制）：最多 3 项订阅、3 个日期、1 份清单、1 次小票 OCR 体验</td><td>7 天本地全功能体验，无需绑定支付卡，到期绝不自动续费</td></tr>
+            <tr><td><strong>永久免费权益</strong></td><td>查看、编辑、归档已有记录、本地通知提醒以及加密 <code>.lantbackup</code> 导出/导入</td><td>查看、编辑、归档已有记录、本地通知提醒以及加密 <code>.lantbackup</code> 导出/导入</td></tr>
+            <tr><td><strong>Lant Pro 终身解锁</strong></td><td>$4.99 USD 基准价（Apple StoreKit 一次性买断）</td><td>$4.44 USD 基准价（Google Play Billing 一次性买断，支持各地区本地定价）</td></tr>
+            <tr><td><strong>本地加密机制</strong></td><td>SQLite3MultipleCiphers + 密钥存于 iOS Keychain 钥匙串</td><td>SQLite3MultipleCiphers + 密钥存于 Android Keystore（<code>allowBackup=false</code>）</td></tr>
+          </tbody>
+        </table>
+
+        <div class="fit-box">
+          <h3>哪些场景不适合使用 Lant？</h3>
+          <ul>
+            <li>您希望通过开放银行、Plaid 或读取银行短信来全自动导入银行卡流水。</li>
+            <li>您需要多设备实时云端自动同步，或多用户共享家庭云账本。</li>
+            <li>您期望对揉皱、褪色的热敏纸小票无需人工核对即可达到 100% 识别准确率。</li>
+          </ul>
+        </div>
+
+        <div class="guide-callout">
+          <div>
+            <div class="guide-callout-kicker">免费浏览器实用指南</div>
+            <h3>不绑定银行卡，如何精准追踪年度自动续费与提前取消窗口？</h3>
+            <p>使用“扣费日 + 最晚取消日”双日期倒推法，在免费试用或年费合同锁定前从容决定去留。</p>
+          </div>
+          <a class="guide-btn" href="./manual-renewal-reminders/">阅读手动续费管理指南 →</a>
+        </div>
+      </section>
+
+      <section id="faq" class="doc-card">
+        <div class="doc-header">
+          <span class="badge">常见问题 (FAQ)</span>
+          <h2>关于隐私加密、买断定价、离线备份与小票识别的直接解答</h2>
+          <p class="lead">所有说明与 iPhone 及 Android 实际安装包逐字一致。</p>
+        </div>
+        <div class="legal-section"><h3>Lant 会连接银行账户、Plaid 或读取手机短信吗？</h3><p>绝不会。Lant 没有任何银行接口、Plaid SDK、短信/通知读取权限或云端账号。本地数据库中只有您亲自录入或从小票扫描的记录。</p></div>
+        <div class="legal-section"><h3>为什么 iOS 和 Android 的免费起步规则不同？</h3><p>两个平台均采用透明无套路设计：iPhone 提供无时间限制的永久免费起步版（3项订阅、3个日期、1份清单、1次OCR体验），Android 提供无需绑卡的 7 天全功能体验。两端解锁 Lant Pro 均为一次性买断。</p></div>
+        <div class="legal-section"><h3>没有云同步，更换新手机时如何迁移数据？</h3><p>在应用“设置 → 备份”中导出使用您自设口令（12位以上，本地 PBKDF2-HMAC-SHA256 210,000 次迭代 + AES-256-GCM 加密）保护的 .lantbackup 文件，再在新 iPhone 或 Android 上导入即可。</p></div>
+        <div class="legal-section"><h3>小票 OCR 扫描会把收据照片上传到云端吗？</h3><p>不会。文字识别通过设备端 Google ML Kit Text Recognition 本地运行，照片与识别文本均不会上传至服务器。</p></div>
+        <div class="legal-section"><h3>什么情况下不建议选择 Lant？</h3><p>如果您需要银行流水自动同步、多端实时云同步或多人共享云端家庭账本，Lant 并非为此设计。</p></div>
+      </section>
+
+      <article id="privacy" class="doc-card">
+        <div class="doc-header">
+          <span class="badge">隐私政策摘要 · iOS 与 Android</span>
+          <h2>隐私政策（核心要点与完整英文/俄文法律文本链接）</h2>
+          <p class="lead">生效日期：2026年11月28日 · 数据控制方：Dmitriy Popov（Colibri Labs，哈萨克斯坦共和国乌拉尔斯克）· 联系邮箱：blackpirat888@gmail.com。</p>
+        </div>
+        <div class="legal-section"><h3>1. 本地加密存储：</h3><p>订阅、余额、发薪日、重要日期与清单均使用 <code>SQLite3MultipleCiphers</code> 本地加密保存（密钥存于 iOS Keychain / Android Keystore，<code>allowBackup=false</code>）。无账号、无广告、无分析 SDK。</p></div>
+        <div class="legal-section"><h3>2. 可选联网请求：</h3><p>仅在您主动开启时，应用才通过 HTTPS 向 <code>open.er-api.com</code> 请求汇率（仅发送3位货币代码）、通过 OpenStreetMap Nominatim 搜索城市或向挪威气象局 MET Norway (<code>api.met.no</code>) 请求粗略城市中心天气（精确至小数点后1位约11公里，绝不申请手机 GPS 权限）。</p></div>
+        <div class="legal-section"><h3>3. 相机、设备端 ML Kit OCR 与本地通知：</h3><p>小票图像与识别文本仅在本地通过 Google ML Kit 处理，绝不上传（Google ML Kit SDK 可能按其官方条款发送基础技术诊断指标）。所有提醒均在本地调度。</p></div>
+        <div class="legal-section"><h3>4. 加密备份与买断支付：</h3><p><code>.lantbackup</code> 采用 PBKDF2-HMAC-SHA256（210,000次迭代）+ AES-256-GCM 加密，遗忘口令无法找回。Lant Pro 一次性购买由 Apple StoreKit 或 Google Play Billing 直接结算。</p></div>
+        <div class="legal-section">
+          <p><a href="../#privacy">阅读完整官方英文/俄文法律原文（13项隐私条款与12项使用条款）→</a></p>
+        </div>
+      </article>
+
+      <article id="terms" class="doc-card">
+        <div class="doc-header">
+          <span class="badge">使用条款 · 核心摘要</span>
+          <h2>使用条款（核心要点）</h2>
+        </div>
+        <div class="legal-section">
+          <p>Lant 是个人离线算术记录工具，不构成金融、投资、税务或法律建议，也不会代您取消第三方服务。在 Lant 中删除或归档条目仅更新您的本地列表，不会取消服务商处的实际扣费合约。适用哈萨克斯坦共和国法律，同时保留您居住地强制性消费者保护权利。</p>
+          <p style="margin-top:10px"><a href="../#terms">阅读完整官方英文/俄文法律原文（13项隐私条款与12项使用条款）→</a></p>
+        </div>
+      </article>
+    </main>
+
+    <aside class="cl-eco" aria-label="Colibri Labs Ecosystem">
+      <div class="cl-eco-top">
+        <div>
+          <span class="cl-eco-kicker">COLIBRI LABS · 100% 离线优先工具生态</span>
+          <h2 class="cl-eco-title">探索 Colibri Labs 旗下其他隐私优先工具</h2>
+        </div>
+        <a class="cl-eco-cta" href="https://blackpirat888.github.io/" target="_blank" rel="noopener">查看全部 Colibri Labs 应用 →</a>
+      </div>
+      <div class="cl-eco-grid">
+      <a class="cl-eco-card" href="https://blackpirat888.github.io/StencilScale/zh/" target="_blank" rel="noopener">
+        <div>
+          <strong>StencilScale 1:1</strong>
+          <span>真实 1:1 比例模具图纸、10秒打印机 kx/ky 校准与最大 6×6 拼接 PDF。</span>
+        </div>
+        <b class="cl-eco-tag">App Store 已上架 ↗</b>
+      </a>
+      <a class="cl-eco-card" href="https://blackpirat888.github.io/CakeStencil/zh/" target="_blank" rel="noopener">
+        <div>
+          <strong>CakeStencil 1:1</strong>
+          <span>1:1 饼干批量排版、弧形蛋糕文字与多模具配方换算器。</span>
+        </div>
+        <b class="cl-eco-tag">免费网页工作室 ($0) ↗</b>
+      </a>
+      <a class="cl-eco-card" href="https://blackpirat888.github.io/OnSitePair/zh/" target="_blank" rel="noopener">
+        <div>
+          <strong>OnSite Pair</strong>
+          <span>离线前后对比同角度拍照取证与客户手写签名 SHA-256 PDF 验收单。</span>
+        </div>
+        <b class="cl-eco-tag">应用 + 免费 4:5 工具 ↗</b>
+      </a>
+      </div>
+    </aside>
+
+    <footer>
+      <p>© 2026–2027 Colibri Labs (Dmitriy Popov · Uralsk, Republic of Kazakhstan) · <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a></p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var CONFIG = {
+        androidPackage: "app.lant.finance",
+        iosAppId: "",
+        iosProviderToken: "",
+        iosFallbackAnchor: "#ios-release-note"
+      };
+
+      var params = new URLSearchParams(window.location.search);
+      var ua = navigator.userAgent || "";
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/i.test(ua);
+
+      // Backward-compatible hash routing for shipped v1.0.1/v1.0.2 RU links landing on root /
+      if (document.documentElement.lang === "en") {
+        if (window.location.hash === "#privacy-ru") {
+          window.location.replace("./ru/#privacy");
+          return;
+        }
+        if (window.location.hash === "#terms-ru") {
+          window.location.replace("./ru/#terms");
+          return;
+        }
+      }
+
+      var src = params.get("utm_source") || params.get("src") || "";
+      var med = params.get("utm_medium") || params.get("med") || "web_router";
+      var cmp = params.get("utm_campaign") || params.get("ct") || params.get("story") || "";
+      var cnt = params.get("utm_content") || params.get("story") || "";
+      var listing = params.get("listing") || "";
+
+      var playUrl = "https://play.google.com/store/apps/details?id=" + encodeURIComponent(CONFIG.androidPackage);
+      if (/^[a-z0-9._~-]+$/.test(listing)) {
+        playUrl += "&listing=" + encodeURIComponent(listing);
+      }
+      var refParts = [];
+      if (src) refParts.push("utm_source=" + encodeURIComponent(src));
+      if (med && (src || cmp || cnt)) refParts.push("utm_medium=" + encodeURIComponent(med));
+      if (cmp) refParts.push("utm_campaign=" + encodeURIComponent(cmp));
+      if (cnt) refParts.push("utm_content=" + encodeURIComponent(cnt));
+      if (refParts.length > 0) {
+        playUrl += "&referrer=" + encodeURIComponent(refParts.join("&"));
+      }
+
+      var iosUrl = CONFIG.iosFallbackAnchor;
+      if (CONFIG.iosAppId) {
+        iosUrl = "https://apps.apple.com/app/apple-store/id" + encodeURIComponent(CONFIG.iosAppId);
+        var iosParams = [];
+        if (CONFIG.iosProviderToken) iosParams.push("pt=" + encodeURIComponent(CONFIG.iosProviderToken));
+        var ctVal = (params.get("ct") || cmp || cnt || src || "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40);
+        if (ctVal) iosParams.push("ct=" + encodeURIComponent(ctVal));
+        iosParams.push("mt=8");
+        iosUrl += "?" + iosParams.join("&");
+      }
+
+      var playLinks = document.querySelectorAll(".js-play-link");
+      for (var p = 0; p < playLinks.length; p++) {
+        playLinks[p].href = playUrl;
+      }
+      var iosLinks = document.querySelectorAll(".js-ios-link");
+      for (var k = 0; k < iosLinks.length; k++) {
+        iosLinks[k].href = iosUrl;
+        if (CONFIG.iosAppId) {
+          iosLinks[k].setAttribute("target", "_blank");
+          iosLinks[k].setAttribute("rel", "noopener noreferrer");
+        }
+      }
+
+      // Preserve campaign query params across language pill navigation
+      if (src || cmp || cnt || listing) {
+        var qs = window.location.search;
+        var pills = document.querySelectorAll(".js-lang-pill");
+        for (var i = 0; i < pills.length; i++) {
+          var baseHref = pills[i].getAttribute("href");
+          if (baseHref && baseHref.indexOf("?") === -1) {
+            pills[i].setAttribute("href", baseHref + qs);
+          }
+        }
+      }
+
+      var iosCard = document.getElementById("card-ios");
+      var androidCard = document.getElementById("card-android");
+      if (iosCard && androidCard) {
+        if (isIOS) {
+          iosCard.classList.add("is-recommended");
+          iosCard.style.order = "1";
+          androidCard.style.order = "2";
+        } else if (isAndroid) {
+          androidCard.classList.add("is-recommended");
+          androidCard.style.order = "1";
+          iosCard.style.order = "2";
+        }
+      }
+    })();
+  </script>
+
+</body>
+</html>

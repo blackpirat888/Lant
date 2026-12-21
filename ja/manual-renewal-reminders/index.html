@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>銀行連携なしで年額サブスクと更新期限を管理する方法 — ガイド | Lant</title>
+  <meta name="description" content="更新日と解約通知の最終日を別々に記録し、解約受付期間が閉まる前に余裕を持ってリマインダーを受け取る実践手順。">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E6B5E'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='34' fill='%23FFFFFF'%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="canonical" href="https://blackpirat888.github.io/Lant/ja/manual-renewal-reminders/">
+  <link rel="alternate" hreflang="en" href="https://blackpirat888.github.io/Lant/manual-renewal-reminders/">
+  <link rel="alternate" hreflang="ru" href="https://blackpirat888.github.io/Lant/ru/manual-renewal-reminders/">
+  <link rel="alternate" hreflang="de" href="https://blackpirat888.github.io/Lant/de/manual-renewal-reminders/">
+  <link rel="alternate" hreflang="es" href="https://blackpirat888.github.io/Lant/es/manual-renewal-reminders/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://blackpirat888.github.io/Lant/zh/manual-renewal-reminders/">
+  <link rel="alternate" hreflang="ja" href="https://blackpirat888.github.io/Lant/ja/manual-renewal-reminders/">
+  <link rel="alternate" hreflang="ko" href="https://blackpirat888.github.io/Lant/ko/manual-renewal-reminders/">
+  <link rel="alternate" hreflang="x-default" href="https://blackpirat888.github.io/Lant/manual-renewal-reminders/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Lant · Colibri Labs">
+  <meta property="og:title" content="銀行連携なしで年額サブスクと更新期限を管理する方法 — ガイド | Lant">
+  <meta property="og:description" content="更新日と解約通知の最終日を別々に記録し、解約受付期間が閉まる前に余裕を持ってリマインダーを受け取る実践手順。">
+  <meta property="og:url" content="https://blackpirat888.github.io/Lant/ja/manual-renewal-reminders/">
+  <meta property="og:image" content="https://blackpirat888.github.io/Lant/assets/og-cover.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="銀行連携なしで年額サブスクと更新期限を管理する方法 — ガイド | Lant">
+  <meta name="twitter:description" content="更新日と解約通知の最終日を別々に記録し、解約受付期間が閉まる前に余裕を持ってリマインダーを受け取る実践手順。">
+  <meta name="twitter:image" content="https://blackpirat888.github.io/Lant/assets/og-cover.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "銀行口座を繋がずに年額更新や無料体験の期限を管理するには？",
+  "description": "更新日と解約通知の最終日を別々に記録し、解約受付期間が閉まる前に余裕を持ってリマインダーを受け取る実践手順。",
+  "url": "https://blackpirat888.github.io/Lant/ja/manual-renewal-reminders/",
+  "inLanguage": "ja",
+  "image": "https://blackpirat888.github.io/Lant/assets/og-cover.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Colibri Labs",
+    "url": "https://blackpirat888.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Colibri Labs",
+    "url": "https://blackpirat888.github.io/"
+  },
+  "dateModified": "2026-12-21"
+}
+  </script>
+  <style>
+    :root {
+      --bg: #FAFAF7;
+      --surface: #FFFFFF;
+      --surface-alt: #F3F5F2;
+      --border: #E2E6E1;
+      --text: #222831;
+      --muted: #525B66;
+      --teal: #1E6B5E;
+      --teal-strong: #155247;
+      --teal-soft: rgba(30, 107, 94, 0.11);
+      --amber-text: #7A5007;
+      --amber-border: #D9A441;
+      --amber-soft: rgba(217, 164, 65, 0.16);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1B2028;
+        --surface: #242B37;
+        --surface-alt: #1E2530;
+        --border: #364052;
+        --text: #F3F5F7;
+        --muted: #B2BAC7;
+        --teal: #54B2A0;
+        --teal-strong: #6AC4B3;
+        --teal-soft: rgba(84, 178, 160, 0.16);
+        --amber-text: #E5B454;
+        --amber-border: #C89636;
+        --amber-soft: rgba(229, 180, 84, 0.16);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; padding: 0;
+      background-color: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px; line-height: 1.64;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 940px; margin: 0 auto; padding: 26px 20px 72px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px; margin-bottom: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; text-decoration: none !important; color: var(--text); }
+    .brand-mark {
+      width: 35px; height: 35px; border-radius: 10px;
+      background: var(--teal); color: #FFFFFF;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em;
+    }
+    .brand-name { font-size: 1.32rem; font-weight: 750; letter-spacing: -0.02em; color: var(--text); }
+    .studio-pill {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      background: var(--amber-soft); color: var(--amber-text);
+      font-size: 0.78rem; font-weight: 650;
+    }
+    .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .cl-hub-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 12px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700; text-decoration: none !important;
+      color: var(--teal); background: var(--teal-soft);
+      border: 1px solid var(--border); transition: opacity 0.15s ease; white-space: nowrap;
+    }
+    .cl-hub-pill:hover { opacity: 0.88; }
+    .lang-switch {
+      display: inline-flex; flex-wrap: wrap; gap: 3px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px;
+    }
+    .lang-switch a, .lang-switch button {
+      border: 0; background: transparent; font-family: inherit;
+      padding: 5px 10px; border-radius: 999px; text-decoration: none !important;
+      font-size: 0.81rem; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .lang-switch a:hover, .lang-switch button:hover { color: var(--text); }
+    .lang-switch a[aria-current="page"], .lang-switch button.active {
+      background: var(--teal); color: #FFFFFF;
+    }
+    header.hero {
+      background-color: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 30px 28px 26px; margin-bottom: 24px;
+    }
+    .hero h1 {
+      margin: 0 0 12px; font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+      line-height: 1.2; letter-spacing: -0.025em;
+    }
+    .hero-answer { margin: 0 0 22px; color: var(--muted); font-size: 1.01rem; max-width: 74ch; }
+    .store-fork {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px; margin-bottom: 18px;
+    }
+    .store-card {
+      background: var(--surface-alt); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .store-card.is-recommended {
+      border-color: var(--teal); box-shadow: 0 0 0 2px var(--teal-soft);
+    }
+    .rec-tag {
+      display: none; font-size: 0.75rem; font-weight: 700;
+      color: var(--teal); text-transform: uppercase;
+      letter-spacing: 0.04em; margin-bottom: 4px;
+    }
+    .store-card.is-recommended .rec-tag { display: inline-block; }
+    .store-title { margin: 0 0 6px; font-size: 1.08rem; font-weight: 700; }
+    .store-terms { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+    .store-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 12px 16px; border-radius: 12px;
+      background: var(--teal); color: #FFFFFF !important;
+      text-decoration: none !important; font-weight: 700; font-size: 0.95rem;
+      transition: opacity 0.15s ease; border: 0; cursor: pointer; font-family: inherit;
+    }
+    .store-btn.secondary {
+      background: transparent; color: var(--teal) !important;
+      border: 1.5px solid var(--teal);
+    }
+    .store-btn:hover { opacity: 0.9; }
+    .release-note {
+      margin: 0 0 16px; padding: 11px 14px; border-radius: 12px;
+      background: var(--amber-soft); border-left: 3px solid var(--amber-border);
+      color: var(--amber-text); font-size: 0.88rem;
+    }
+    nav.jump-nav {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      padding-top: 14px; border-top: 1px solid var(--border);
+    }
+    nav.jump-nav a {
+      display: inline-block; padding: 6px 12px; border-radius: 10px;
+      background: var(--teal-soft); color: var(--teal);
+      text-decoration: none; font-size: 0.87rem; font-weight: 650;
+    }
+    nav.jump-nav a:hover { text-decoration: underline; }
+    .doc-card {
+      background-color: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 28px; margin-bottom: 24px;
+    }
+    .doc-header { border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 18px; }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 8px;
+      background: var(--teal-soft); color: var(--teal);
+      font-size: 0.76rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; margin-bottom: 8px;
+    }
+    .doc-header h2 { margin: 2px 0 8px; font-size: 1.4rem; line-height: 1.28; }
+    .lead { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .pillars {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px; margin-top: 14px;
+    }
+    .pillar {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px;
+    }
+    .pillar h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .pillar p { margin: 0; font-size: 0.91rem; color: var(--muted); }
+    .spec-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.92rem; }
+    .spec-table th, .spec-table td {
+      text-align: left; padding: 10px 12px;
+      border-bottom: 1px solid var(--border); vertical-align: top;
+    }
+    .spec-table th { color: var(--muted); font-weight: 650; font-size: 0.84rem; }
+    .fit-box {
+      margin-top: 18px; padding: 16px 18px; border-radius: 14px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+    }
+    .fit-box h3 { margin: 0 0 8px; font-size: 1rem; }
+    .fit-box ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 0.92rem; }
+    .guide-callout {
+      margin-top: 18px; padding: 18px 20px; border-radius: 15px;
+      background: var(--teal-soft); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .guide-callout-kicker {
+      font-size: 0.73rem; font-weight: 750; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 3px;
+    }
+    .guide-callout h3 { margin: 0 0 4px; font-size: 1.05rem; }
+    .guide-callout p { margin: 0; font-size: 0.9rem; color: var(--muted); max-width: 58ch; }
+    .guide-btn {
+      display: inline-flex; align-items: center; padding: 10px 16px;
+      border-radius: 11px; background: var(--teal); color: #FFFFFF !important;
+      font-weight: 700; font-size: 0.89rem; text-decoration: none !important; white-space: nowrap;
+      border: 0; cursor: pointer; font-family: inherit;
+    }
+    .legal-section { margin-top: 18px; }
+    .legal-section h3 { margin: 0 0 6px; font-size: 1.04rem; font-weight: 650; }
+    .legal-section p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    a { color: var(--teal); word-break: break-word; }
+    .cl-eco {
+      margin: 26px 0 18px; padding: 22px; border-radius: 20px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    }
+    .cl-eco-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .cl-eco-kicker {
+      font-size: 0.74rem; font-weight: 750; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--teal); display: block; margin-bottom: 3px;
+    }
+    .cl-eco-title { margin: 0; font-size: 1.16rem; line-height: 1.28; color: var(--text); }
+    .cl-eco-cta {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 16px; border-radius: 12px; font-size: 0.88rem; font-weight: 700;
+      text-decoration: none !important; color: #FFFFFF !important; background: var(--teal);
+      white-space: nowrap;
+    }
+    .cl-eco-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .cl-eco-card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 14px; border-radius: 14px; text-decoration: none !important;
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--text);
+    }
+    .cl-eco-card:hover { border-color: var(--teal); }
+    .cl-eco-card strong { font-size: 0.96rem; color: var(--text); display: block; margin-bottom: 4px; }
+    .cl-eco-card span { font-size: 0.85rem; line-height: 1.45; color: var(--muted); display: block; }
+    .cl-eco-tag { margin-top: 8px; font-size: 0.76rem; font-weight: 700; color: var(--teal); display: inline-block; }
+    footer { text-align: center; color: var(--muted); font-size: 0.88rem; padding-top: 12px; }
+    @media (max-width: 700px) {
+      .store-fork, .pillars, .cl-eco-grid { grid-template-columns: 1fr; }
+      header.hero, .doc-card { padding: 20px 18px; }
+    }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span class="brand-name">Lant</span>
+        <span class="studio-pill">更新期限管理ガイド</span>
+      </a>
+      <div class="top-right">
+        <a class="cl-hub-pill" href="https://blackpirat888.github.io/" target="_blank" rel="noopener">全アプリ一覧 ↗</a>
+        <nav class="lang-switch" aria-label="Language switcher"><a class="js-lang-pill" href="../../manual-renewal-reminders/" hreflang="en">EN</a><a class="js-lang-pill" href="../../ru/manual-renewal-reminders/" hreflang="ru">RU</a><a class="js-lang-pill" href="../../de/manual-renewal-reminders/" hreflang="de">DE</a><a class="js-lang-pill" href="../../es/manual-renewal-reminders/" hreflang="es">ES</a><a class="js-lang-pill" href="../../zh/manual-renewal-reminders/" hreflang="zh-Hans">中文</a><a class="js-lang-pill" href="../../ja/manual-renewal-reminders/" hreflang="ja" aria-current="page">日本語</a><a class="js-lang-pill" href="../../ko/manual-renewal-reminders/" hreflang="ko">한국어</a></nav>
+      </div>
+    </div>
+
+    <article class="doc-card">
+      <div class="doc-header">
+        <span class="badge">無料ブラウザ実践ガイド</span>
+        <h1 style="margin:4px 0 10px;font-size:clamp(1.45rem,3vw,1.95rem);line-height:1.22">銀行口座を繋がずに年額更新や無料体験の期限を管理するには？</h1>
+        <p class="lead">「契約更新日」と「解約申し出の最終日」を2つの日付として記録し、通知期限が閉まる前に早めのリマインダーを設定します。口座情報を渡さずに大切な期限を守れます。</p>
+      </div>
+        <div class="legal-section"><h3>1. 解約通知期間とタイムゾーンを確認する</h3><p>更新の何日前までに解約が必要か（例：14日前・30日前）を確認します。カード番号やパスワードはメモ欄に保存しないでください。</p></div>
+        <div class="legal-section"><h3>2. 最終期限から逆算して登録する</h3><p>6月30日更新で14日前通知が必要な契約なら、6月16日が締め切りです。さらに1週間前の6月9日などに確認リマインダーを追加すると安心です。</p></div>
+        <div class="legal-section"><h3>3. ローカル通知の動作をテストする</h3><p>通知を許可してテスト通知を送信し、おやすみモードや省電力設定でブロックされないか確認します。</p></div>
+        <div class="legal-section"><h3>4. 記録を更新し、解約完了メールを保管する</h3><p>料金改定時は金額を更新し、解約は必ず提供元の公式画面で行って確認メールを保存してください（アプリ内の削除では解約されません）。</p></div>
+        <div class="legal-section"><h3>Lant に銀行接続は必要ですか？</h3><p>不要です。金額と日付を自分で入力し、暗号化SQLiteと 30 / 14 / 7 / 3 / 1 / 0 日前の段階通知でローカル管理できます。</p></div>
+      <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <a class="guide-btn" href="../">Lant の機能と無料スタート枠を見る →</a>
+        <a href="../#faq" style="font-weight:650;font-size:0.92rem">← Lant トップへ戻る</a>
+      </div>
+    </article>
+
+    <footer>
+      <p>© 2026–2027 Colibri Labs · <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a></p>
+    </footer>
+  </div>
+</body>
+</html>

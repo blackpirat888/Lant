@@ -4,12 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Get Lant — iPhone &amp; Android | No Bank Login, One-Time Pro</title>
-  <meta name="description" content="Download Lant for iPhone (App Store) or Android (Google Play). Manual subscription, expiry date &amp; receipt checklist organizer with no bank login and one-time Pro.">
+  <meta name="description" content="Download Lant for Android (Google Play) or check iPhone (App Store) status. Manual subscription, expiry date &amp; receipt checklist organizer with no bank login.">
   <meta name="robots" content="index,follow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E6B5E'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='34' fill='%23FFFFFF'%3EL%3C/text%3E%3C/svg%3E">
   <link rel="canonical" href="https://blackpirat888.github.io/Lant/get/">
-  <link rel="alternate" hreflang="en" href="https://blackpirat888.github.io/Lant/get/?lang=en">
-  <link rel="alternate" hreflang="ru" href="https://blackpirat888.github.io/Lant/get/?lang=ru">
-  <link rel="alternate" hreflang="x-default" href="https://blackpirat888.github.io/Lant/get/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Get Lant — iPhone &amp; Android | No Bank Login, One-Time Pro">
+  <meta property="og:description" content="Download Lant for Android (Google Play) or check iPhone (App Store) status. Manual subscription, expiry date &amp; receipt checklist organizer with no bank login.">
+  <meta property="og:url" content="https://blackpirat888.github.io/Lant/get/">
+  <meta property="og:image" content="https://blackpirat888.github.io/Lant/assets/og-cover.png">
   <style>
     :root {
       --bg: #FAFAF7;
@@ -19,8 +22,10 @@
       --text: #222831;
       --muted: #525B66;
       --teal: #1E6B5E;
-      --teal-soft: rgba(30, 107, 94, 0.12);
+      --teal-strong: #155247;
+      --teal-soft: rgba(30, 107, 94, 0.11);
       --amber-text: #7A5007;
+      --amber-border: #D9A441;
       --amber-soft: rgba(217, 164, 65, 0.16);
     }
     @media (prefers-color-scheme: dark) {
@@ -32,254 +37,280 @@
         --text: #F3F5F7;
         --muted: #B2BAC7;
         --teal: #54B2A0;
+        --teal-strong: #6AC4B3;
         --teal-soft: rgba(84, 178, 160, 0.16);
         --amber-text: #E5B454;
+        --amber-border: #C89636;
         --amber-soft: rgba(229, 180, 84, 0.16);
       }
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 16px;
-      line-height: 1.55;
+      margin: 0; padding: 0;
+      background-color: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px; line-height: 1.64;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap {
-      max-width: 620px;
-      margin: 0 auto;
-      padding: 24px 18px 48px;
+    .wrap { max-width: 940px; margin: 0 auto; padding: 26px 20px 72px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px; margin-bottom: 18px;
     }
-    .top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; text-decoration: none !important; color: var(--text); }
+    .brand-mark {
+      width: 35px; height: 35px; border-radius: 10px;
+      background: var(--teal); color: #FFFFFF;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-weight: 750;
-      font-size: 1.2rem;
+    .brand-name { font-size: 1.32rem; font-weight: 750; letter-spacing: -0.02em; color: var(--text); }
+    .studio-pill {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      background: var(--amber-soft); color: var(--amber-text);
+      font-size: 0.78rem; font-weight: 650;
     }
-    .mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background: var(--teal);
-      color: #FFFFFF;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.95rem;
+    .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .cl-hub-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 12px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700; text-decoration: none !important;
+      color: var(--teal); background: var(--teal-soft);
+      border: 1px solid var(--border); transition: opacity 0.15s ease; white-space: nowrap;
     }
+    .cl-hub-pill:hover { opacity: 0.88; }
     .lang-switch {
-      display: inline-flex;
-      gap: 4px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px;
+      display: inline-flex; flex-wrap: wrap; gap: 3px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px;
     }
-    .lang-switch a {
-      padding: 4px 11px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 650;
-      color: var(--muted);
+    .lang-switch a, .lang-switch button {
+      border: 0; background: transparent; font-family: inherit;
+      padding: 5px 10px; border-radius: 999px; text-decoration: none !important;
+      font-size: 0.81rem; font-weight: 700; color: var(--muted); cursor: pointer;
     }
-    .lang-switch a[aria-current="true"] {
-      background: var(--teal);
-      color: #FFFFFF;
+    .lang-switch a:hover, .lang-switch button:hover { color: var(--text); }
+    .lang-switch a[aria-current="page"], .lang-switch button.active {
+      background: var(--teal); color: #FFFFFF;
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px 20px;
+    header.hero {
+      background-color: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 30px 28px 26px; margin-bottom: 24px;
     }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 1.45rem;
-      line-height: 1.22;
-      letter-spacing: -0.02em;
+    .hero h1 {
+      margin: 0 0 12px; font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+      line-height: 1.2; letter-spacing: -0.025em;
     }
-    .sub {
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .fork {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    .hero-answer { margin: 0 0 22px; color: var(--muted); font-size: 1.01rem; max-width: 74ch; }
+    .store-fork {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px; margin-bottom: 18px;
     }
     .store-card {
-      background: var(--surface-alt);
-      border: 1.5px solid var(--border);
-      border-radius: 15px;
-      padding: 16px;
+      background: var(--surface-alt); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
     }
     .store-card.is-recommended {
-      border-color: var(--teal);
-      box-shadow: 0 0 0 2px var(--teal-soft);
+      border-color: var(--teal); box-shadow: 0 0 0 2px var(--teal-soft);
     }
-    .rec {
-      display: none;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--teal);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 4px;
+    .rec-tag {
+      display: none; font-size: 0.75rem; font-weight: 700;
+      color: var(--teal); text-transform: uppercase;
+      letter-spacing: 0.04em; margin-bottom: 4px;
     }
-    .store-card.is-recommended .rec { display: inline-block; }
+    .store-card.is-recommended .rec-tag { display: inline-block; }
+    .store-title { margin: 0 0 6px; font-size: 1.08rem; font-weight: 700; }
+    .store-terms { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
     .store-btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      padding: 12px 16px;
-      border-radius: 11px;
-      background: var(--teal);
-      color: #FFFFFF !important;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.98rem;
-      margin-bottom: 8px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 12px 16px; border-radius: 12px;
+      background: var(--teal); color: #FFFFFF !important;
+      text-decoration: none !important; font-weight: 700; font-size: 0.95rem;
+      transition: opacity 0.15s ease; border: 0; cursor: pointer; font-family: inherit;
     }
+    .store-btn.secondary {
+      background: transparent; color: var(--teal) !important;
+      border: 1.5px solid var(--teal);
+    }
+    .store-btn:hover { opacity: 0.9; }
+    .release-note {
+      margin: 0 0 16px; padding: 11px 14px; border-radius: 12px;
+      background: var(--amber-soft); border-left: 3px solid var(--amber-border);
+      color: var(--amber-text); font-size: 0.88rem;
+    }
+    nav.jump-nav {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      padding-top: 14px; border-top: 1px solid var(--border);
+    }
+    nav.jump-nav a {
+      display: inline-block; padding: 6px 12px; border-radius: 10px;
+      background: var(--teal-soft); color: var(--teal);
+      text-decoration: none; font-size: 0.87rem; font-weight: 650;
+    }
+    nav.jump-nav a:hover { text-decoration: underline; }
+    .doc-card {
+      background-color: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 28px; margin-bottom: 24px;
+    }
+    .doc-header { border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 18px; }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 8px;
+      background: var(--teal-soft); color: var(--teal);
+      font-size: 0.76rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; margin-bottom: 8px;
+    }
+    .doc-header h2 { margin: 2px 0 8px; font-size: 1.4rem; line-height: 1.28; }
+    .lead { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .pillars {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px; margin-top: 14px;
+    }
+    .pillar {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px;
+    }
+    .pillar h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .pillar p { margin: 0; font-size: 0.91rem; color: var(--muted); }
+    .spec-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.92rem; }
+    .spec-table th, .spec-table td {
+      text-align: left; padding: 10px 12px;
+      border-bottom: 1px solid var(--border); vertical-align: top;
+    }
+    .spec-table th { color: var(--muted); font-weight: 650; font-size: 0.84rem; }
+    .fit-box {
+      margin-top: 18px; padding: 16px 18px; border-radius: 14px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+    }
+    .fit-box h3 { margin: 0 0 8px; font-size: 1rem; }
+    .fit-box ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 0.92rem; }
+    .guide-callout {
+      margin-top: 18px; padding: 18px 20px; border-radius: 15px;
+      background: var(--teal-soft); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .guide-callout-kicker {
+      font-size: 0.73rem; font-weight: 750; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 3px;
+    }
+    .guide-callout h3 { margin: 0 0 4px; font-size: 1.05rem; }
+    .guide-callout p { margin: 0; font-size: 0.9rem; color: var(--muted); max-width: 58ch; }
+    .guide-btn {
+      display: inline-flex; align-items: center; padding: 10px 16px;
+      border-radius: 11px; background: var(--teal); color: #FFFFFF !important;
+      font-weight: 700; font-size: 0.89rem; text-decoration: none !important; white-space: nowrap;
+      border: 0; cursor: pointer; font-family: inherit;
+    }
+    .legal-section { margin-top: 18px; }
+    .legal-section h3 { margin: 0 0 6px; font-size: 1.04rem; font-weight: 650; }
+    .legal-section p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    a { color: var(--teal); word-break: break-word; }
+    .cl-eco {
+      margin: 26px 0 18px; padding: 22px; border-radius: 20px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    }
+    .cl-eco-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .cl-eco-kicker {
+      font-size: 0.74rem; font-weight: 750; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--teal); display: block; margin-bottom: 3px;
+    }
+    .cl-eco-title { margin: 0; font-size: 1.16rem; line-height: 1.28; color: var(--text); }
+    .cl-eco-cta {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 16px; border-radius: 12px; font-size: 0.88rem; font-weight: 700;
+      text-decoration: none !important; color: #FFFFFF !important; background: var(--teal);
+      white-space: nowrap;
+    }
+    .cl-eco-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .cl-eco-card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 14px; border-radius: 14px; text-decoration: none !important;
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--text);
+    }
+    .cl-eco-card:hover { border-color: var(--teal); }
+    .cl-eco-card strong { font-size: 0.96rem; color: var(--text); display: block; margin-bottom: 4px; }
+    .cl-eco-card span { font-size: 0.85rem; line-height: 1.45; color: var(--muted); display: block; }
+    .cl-eco-tag { margin-top: 8px; font-size: 0.76rem; font-weight: 700; color: var(--teal); display: inline-block; }
+    footer { text-align: center; color: var(--muted); font-size: 0.88rem; padding-top: 12px; }
+    @media (max-width: 700px) {
+      .store-fork, .pillars, .cl-eco-grid { grid-template-columns: 1fr; }
+      header.hero, .doc-card { padding: 20px 18px; }
+    }
+
+    .router-wrap { max-width: 650px; margin: 0 auto; padding: 24px 18px 52px; }
+    .fork-stack { display: flex; flex-direction: column; gap: 14px; }
     .store-btn.is-pending {
-      background: var(--amber-soft);
-      color: var(--amber-text) !important;
-      border: 1px solid rgba(217, 164, 65, 0.38);
-      cursor: default;
+      background: var(--amber-soft); color: var(--amber-text) !important;
+      border: 1px solid rgba(217, 164, 65, 0.42); cursor: default;
     }
-    .terms {
-      margin: 0;
-      font-size: 0.86rem;
-      color: var(--muted);
+    .router-links {
+      margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.88rem;
     }
-    .links {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.88rem;
-    }
-    .links a { color: var(--teal); text-decoration: none; font-weight: 600; }
-    .links a:hover { text-decoration: underline; }
+    .router-links a { font-weight: 650; text-decoration: none; }
+    .router-links a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top">
-      <div class="brand"><span class="mark" aria-hidden="true">L</span> Lant · Colibri Labs</div>
-      <div class="lang-switch">
-        <a id="lang-en" href="?lang=en" aria-current="true">EN</a>
-        <a id="lang-ru" href="?lang=ru" aria-current="false">RU</a>
+  <div class="router-wrap">
+    <div class="topbar">
+      <a class="brand" id="brandHome" href="../">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span class="brand-name">Lant</span>
+      </a>
+      <div class="top-right">
+        <a class="cl-hub-pill" id="hubLink" href="https://blackpirat888.github.io/">All Apps ↗</a>
+        <div class="lang-switch" id="langSeg" role="group" aria-label="Language"><button type="button" data-lang="en" class="active">EN</button><button type="button" data-lang="ru" class="">RU</button><button type="button" data-lang="de" class="">DE</button><button type="button" data-lang="es" class="">ES</button><button type="button" data-lang="zh" class="">中文</button><button type="button" data-lang="ja" class="">日本語</button><button type="button" data-lang="ko" class="">한국어</button></div>
       </div>
     </div>
 
-    <main class="card">
-      <div data-lang="en">
-        <h1>Lant — subscriptions &amp; important dates, without bank login</h1>
-        <p class="sub">Manual records. On-device receipt OCR. Encrypted local SQLite. Pro is a one-time purchase.</p>
-      </div>
-      <div data-lang="ru" hidden>
-        <h1>Lant — подписки, важные сроки и сметы без входа в банк</h1>
-        <p class="sub">Ручной учёт. Локальный скан чеков на телефоне. Зашифрованная БД. Pro — разовая покупка.</p>
-      </div>
+    <main class="doc-card">
+      <h1 id="pageH1" style="margin:0 0 8px;font-size:1.45rem;line-height:1.22">Lant — subscriptions &amp; important dates, without bank login</h1>
+      <p id="pageSub" style="margin:0 0 18px;color:var(--muted);font-size:0.95rem">Manual records. On-device receipt OCR. Encrypted local SQLite. Pro is a one-time purchase.</p>
 
-      <div id="store-fork" class="fork">
-        <div id="card-ios" class="store-card">
-          <div class="rec" data-lang="en">Recommended for your iPhone / iPad</div>
-          <div class="rec" data-lang="ru" hidden>Для вашего iPhone / iPad</div>
-          <a class="store-btn js-ios-link" href="../#ios-release-note">
-            <span data-lang="en">Download on the App Store</span>
-            <span data-lang="ru" hidden>Загрузить в App Store</span>
-          </a>
-          <p class="terms" data-lang="en">Free start without timer (up to 3 subscriptions, 3 dates, 1 list, 1 sample OCR scan). Full Pro: <strong>$4.99 once</strong>.</p>
-          <p class="terms" data-lang="ru" hidden>Бессрочный старт без таймера (до 3 подписок, 3 сроков, 1 списка и 1 пробного скана). Полный Pro: <strong>$4.99 один раз</strong>.</p>
-        </div>
-
+      <div id="store-fork" class="fork-stack">
         <div id="card-android" class="store-card">
-          <div class="rec" data-lang="en">Recommended for your Android phone</div>
-          <div class="rec" data-lang="ru" hidden>Для вашего смартфона Android</div>
-          <a class="store-btn js-play-link" href="https://play.google.com/store/apps/details?id=app.lant.finance" target="_blank" rel="noopener noreferrer">
-            <span data-lang="en">Get it on Google Play</span>
-            <span data-lang="ru" hidden>Открыть в Google Play</span>
-          </a>
-          <p class="terms" data-lang="en">7 days of full access without a card or auto-charge. Existing entries &amp; backups stay free; Pro: <strong>$4.44 once</strong> (or local Google Play price).</p>
-          <p class="terms" data-lang="ru" hidden>7 дней полного доступа без карты и автосписаний. Старые записи и бэкапы остаются бесплатными; Pro: <strong>$4.44 один раз</strong> (региональная цена в Google Play).</p>
+          <div class="rec-tag" id="andRec">Detected: Android</div>
+          <a class="store-btn js-play-link" id="andBtn" href="https://play.google.com/store/apps/details?id=app.lant.finance" target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
+          <p class="store-terms" id="andTerms"><strong>7 days of full access without a card</strong> and zero auto-charge on day 8. Existing entries, reminders, and encrypted backups stay free forever; new entries &amp; OCR unlock for <strong>$4.44 once</strong> (or local Google Play price).</p>
+        </div>
+
+        <div id="card-ios" class="store-card">
+          <div class="rec-tag" id="iosRec">Detected: iPhone / iPad</div>
+          <a class="store-btn is-pending js-ios-link" id="iosBtn" href="../#ios-release-note">App Store · In Review</a>
+          <p class="store-terms" id="iosTerms"><strong>Free starter tier without timer:</strong> up to 3 subscriptions, up to 3 important dates, 1 Notepad list, and 1 sample on-device receipt scan. Full unlimited Pro: <strong>$4.99 once</strong> (or local App Store price).</p>
         </div>
       </div>
 
-      <p id="ios-release-note" style="margin: 14px 0 0; font-size: 0.84rem; color: var(--amber-text); background: var(--amber-soft); padding: 9px 12px; border-radius: 10px;">
-        <span data-lang="en">Both buttons stay visible on all devices (no auto-redirect, no tracking cookies).</span>
-        <span data-lang="ru" hidden>Обе кнопки открыты на любом устройстве (без авто-редиректа и рекламных cookie).</span>
-      </p>
+      <p id="releaseNote" class="release-note" style="margin:14px 0 0">Both store cards stay visible on all devices (zero auto-redirects, zero tracking cookies).</p>
 
-      <div class="links">
-        <a href="../#product"><span data-lang="en">Features &amp; Comparison</span><span data-lang="ru" hidden>Функции и сравнение</span></a>
-        <a href="../#faq"><span data-lang="en">FAQ</span><span data-lang="ru" hidden>Вопросы и ответы</span></a>
-        <a href="../#privacy"><span data-lang="en">Privacy Policy</span><span data-lang="ru" hidden>Политика (EN/RU)</span></a>
-        <a href="https://blackpirat888.github.io/"><span data-lang="en">All Apps ↗</span><span data-lang="ru" hidden>Все приложения ↗</span></a>
+      <div class="router-links">
+        <a id="lnkProd" href="../#product">How Lant Works</a>
+        <a id="lnkGuide" href="../manual-renewal-reminders/">Renewal Reminders Guide</a>
+        <a id="lnkFaq" href="../#faq">FAQ</a>
+        <a id="lnkPriv" href="../#privacy">Privacy Policy</a>
         <a href="mailto:blackpirat888@gmail.com">blackpirat888@gmail.com</a>
       </div>
     </main>
   </div>
   <script>
     (function () {
-      // Configure App Store IDs once Apple App Store listing is live (Dec 2026):
       var CONFIG = {
         androidPackage: "app.lant.finance",
-        iosAppId: "",          // Example after ASC creation: "6739000000"
-        iosProviderToken: "",  // Example from App Store Connect Analytics -> Campaign Links: "12800000"
+        iosAppId: "",
+        iosProviderToken: "",
         iosFallbackAnchor: "../#ios-release-note"
       };
+      var STRINGS = {"en": {"html_lang": "en", "prefix": "", "hub": "All Apps ↗", "h1": "Lant — subscriptions & important dates, without bank login", "sub": "Manual records. On-device receipt OCR. Encrypted local SQLite. Pro is a one-time purchase.", "ios_rec": "Detected: iPhone / iPad", "ios_btn": "App Store · In Review", "ios_terms": "<strong>Free starter tier without timer:</strong> up to 3 subscriptions, up to 3 important dates, 1 Notepad list, and 1 sample on-device receipt scan. Full unlimited Pro: <strong>$4.99 once</strong> (or local App Store price).", "and_rec": "Detected: Android", "and_btn": "Get it on Google Play", "and_terms": "<strong>7 days of full access without a card</strong> and zero auto-charge on day 8. Existing entries, reminders, and encrypted backups stay free forever; new entries &amp; OCR unlock for <strong>$4.44 once</strong> (or local Google Play price).", "note": "Both store cards stay visible on all devices (zero auto-redirects, zero tracking cookies).", "nav_prod": "How Lant Works", "nav_guide": "Renewal Reminders Guide", "nav_faq": "FAQ", "nav_priv": "Privacy Policy"}, "ru": {"html_lang": "ru", "prefix": "ru/", "hub": "Все приложения ↗", "h1": "Lant — подписки, важные сроки и сметы без входа в банк", "sub": "Ручной учёт. Локальный скан чеков на телефоне. Зашифрованная БД SQLite. Pro — разовая покупка.", "ios_rec": "Ваше устройство: iPhone / iPad", "ios_btn": "App Store · На проверке", "ios_terms": "<strong>Бессрочный бесплатный старт без таймера:</strong> до 3 подписок, до 3 важных сроков, 1 список Блокнота и 1 пробный скан чека. Полный безлимитный Pro: <strong>$4.99 один раз</strong> (по тарифу вашей страны в App Store).", "and_rec": "Ваше устройство: Android", "and_btn": "Открыть в Google Play", "and_terms": "<strong>7 дней полного доступа без карты</strong> и без автосписаний на 8-й день. Созданные записи, напоминания и бэкапы остаются бесплатными всегда; новые записи и скан чеков — <strong>$4.44 один раз</strong> (2 390 ₸ в РК / региональная цена Google Play).", "note": "Обе кнопки открыты на любом устройстве (без авто-редиректа и рекламных cookie).", "nav_prod": "Как устроен Lant", "nav_guide": "Гид по срокам продления", "nav_faq": "Частые вопросы", "nav_priv": "Политика (RU)"}, "de": {"html_lang": "de", "prefix": "de/", "hub": "Alle Apps ↗", "h1": "Lant — Abos & wichtige Fristen ohne Bank-Login", "sub": "Manuelle Einträge. Lokaler Beleg-OCR. Verschlüsselte SQLite-DB. Pro ist ein Einmalkauf.", "ios_rec": "Erkannt: iPhone / iPad", "ios_btn": "App Store · In Prüfung", "ios_terms": "<strong>Dauerhaft kostenloser Starter-Tarif ohne Zeitlimit:</strong> bis zu 3 Abos, bis zu 3 Fristen, 1 Notizblock-Liste und 1 lokaler Test-Belegscan. Unbegrenztes Pro: <strong>$4.99 einmalig</strong> (bzw. lokaler App-Store-Preis).", "and_rec": "Erkannt: Android", "and_btn": "Jetzt bei Google Play", "and_terms": "<strong>7 Tage Vollzugriff ohne Zahlungskarte</strong> und keine automatische Abbuchung an Tag 8. Bestehende Einträge, Erinnerungen & Backups bleiben dauerhaft gratis; Pro-Freischaltung: <strong>$4.44 einmalig</strong>.", "note": "Beide Store-Karten bleiben auf allen Geräten sichtbar (keine Weiterleitung, keine Tracking-Cookies).", "nav_prod": "So funktioniert Lant", "nav_guide": "Kündigungsfristen-Leitfaden", "nav_faq": "FAQ", "nav_priv": "Datenschutz"}, "es": {"html_lang": "es", "prefix": "es/", "hub": "Todas las apps ↗", "h1": "Lant — suscripciones y fechas importantes sin conectar tu banco", "sub": "Registro manual. OCR de tickets en el móvil. SQLite cifrado. Pro es un pago único.", "ios_rec": "Detectado: iPhone / iPad", "ios_btn": "App Store · En revisión", "ios_terms": "<strong>Nivel inicial gratuito sin límite de tiempo:</strong> hasta 3 suscripciones, 3 fechas importantes, 1 lista de Bloc y 1 escaneo OCR de prueba. Pro ilimitado: <strong>$4.99 una sola vez</strong>.", "and_rec": "Detectado: Android", "and_btn": "Disponible en Google Play", "and_terms": "<strong>7 días de acceso completo sin tarjeta</strong> y cero cobros automáticos el día 8. Tus registros existentes, alertas y copias cifradas siguen siendo gratis siempre; Pro: <strong>$4.44 una sola vez</strong>.", "note": "Ambas tarjetas permanecen visibles en todos los dispositivos (sin redirecciones ni cookies de rastreo).", "nav_prod": "Cómo funciona Lant", "nav_guide": "Guía de renovaciones", "nav_faq": "Preguntas (FAQ)", "nav_priv": "Privacidad"}, "zh": {"html_lang": "zh-Hans", "prefix": "zh/", "hub": "全部应用 ↗", "h1": "Lant — 无需连接银行的订阅与重要日期管家", "sub": "手动记录 · 设备端小票 OCR · 本地加密 SQLite · 一次性买断 Pro", "ios_rec": "已识别设备：iPhone / iPad", "ios_btn": "App Store · 审核中", "ios_terms": "<strong>永久免费起步版（无倒计时）：</strong>最多保存 3 项订阅、3 个重要日期、1 份记事清单及 1 次本地小票 OCR 体验。终身完整版 Pro：<strong>$4.99 一次性买断</strong>。", "and_rec": "已识别设备：Android", "and_btn": "前往 Google Play 下载", "and_terms": "<strong>7 天全功能免费体验（无需绑卡）</strong>，第 8 天绝不自动扣费。已有记录、本地提醒与加密备份永久免费；新增记录与无限 OCR 仅需 <strong>$4.44 一次性买断</strong>。", "note": "双平台下载卡片在所有设备上均保持可见（无自动跳转，无追踪 Cookie）。", "nav_prod": "功能与安全架构", "nav_guide": "手动续费提醒指南", "nav_faq": "常见问题", "nav_priv": "隐私说明"}, "ja": {"html_lang": "ja", "prefix": "ja/", "hub": "全アプリ一覧 ↗", "h1": "Lant — 銀行ログイン不要のサブスク＆重要期限管理", "sub": "手動記録・端末内レシートOCR・暗号化ローカルSQLite・1回買い切りPro。", "ios_rec": "検出デバイス：iPhone / iPad", "ios_btn": "App Store · 審査中", "ios_terms": "<strong>期限なしの永続無料スターター枠：</strong>サブスク3件、重要期限3件、メモ帳リスト1件、端末内レシートOCRお試し1回まで無料。無制限Pro：<strong>$4.99 買い切り</strong>（各国App Store価格）。", "and_rec": "検出デバイス：Android", "and_btn": "Google Play で手に入れる", "and_terms": "<strong>カード登録なしで7日間フル機能無料</strong>（8日目の自動課金ゼロ）。作成済み記録・通知・暗号化バックアップは永久無料。新規追加＆OCR解放は <strong>$4.44 買い切り</strong>。", "note": "すべての端末で両ストアのボタンを表示しています（自動転送なし・追跡Cookieなし）。", "nav_prod": "Lant の仕組み", "nav_guide": "更新期限管理ガイド", "nav_faq": "よくある質問", "nav_priv": "プライバシー"}, "ko": {"html_lang": "ko", "prefix": "ko/", "hub": "모든 앱 보기 ↗", "h1": "Lant — 은행 로그인 없는 구독 및 중요 기한 관리", "sub": "수동 기록 · 온디바이스 영수증 OCR · 로컬 암호화 SQLite · 1회 구매 Pro", "ios_rec": "감지된 기기: iPhone / iPad", "ios_btn": "App Store · 심사 중", "ios_terms": "<strong>시간 제한 없는 영구 무료 스타터 등급:</strong> 구독 3개, 중요 날짜 3개, 메모장 리스트 1개, 기기 내 영수증 OCR 체험 1회 무료. 무제한 Pro: <strong>$4.99 1회 구매</strong>.", "and_rec": "감지된 기기: Android", "and_btn": "Google Play에서 다운로드", "and_terms": "<strong>카드 등록 없이 7일간 전체 기능 무료 체험</strong> 및 8일째 자동 결제 제로. 기존 기록·알림·암호화 백업은 평생 무료 유지, 신규 추가 및 OCR 잠금 해제: <strong>$4.44 1회 구매</strong>.", "note": "모든 기기에서 두 스토어 버튼이 모두 표시됩니다(자동 리디렉션 없음, 추적 쿠키 없음).", "nav_prod": "Lant 작동 방식", "nav_guide": "갱신 알림 관리 가이드", "nav_faq": "자주 묻는 질문", "nav_priv": "개인정보처리방침"}};
 
       var params = new URLSearchParams(window.location.search);
       var ua = navigator.userAgent || "";
       var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-      var isAndroid = /Android/i.test(ua);
 
-      // Language selection: explicit ?lang=ru|en wins, otherwise browser preference (no geo-IP redirect, no cookies)
-      var explicitLang = (params.get("lang") || "").toLowerCase();
-      var navLang = (navigator.language || "").toLowerCase();
-      var activeLang = explicitLang === "ru" ? "ru" : (explicitLang === "en" ? "en" : (navLang.indexOf("ru") === 0 || navLang.indexOf("kk") === 0 ? "ru" : "en"));
-
-      function applyLang(lang) {
-        activeLang = lang;
-        document.documentElement.setAttribute("lang", lang);
-        var enNodes = document.querySelectorAll("[data-lang='en']");
-        var ruNodes = document.querySelectorAll("[data-lang='ru']");
-        for (var i = 0; i < enNodes.length; i++) {
-          enNodes[i].hidden = (lang !== "en");
-        }
-        for (var j = 0; j < ruNodes.length; j++) {
-          ruNodes[j].hidden = (lang !== "ru");
-        }
-        var btnEn = document.getElementById("lang-en");
-        var btnRu = document.getElementById("lang-ru");
-        if (btnEn && btnRu) {
-          btnEn.setAttribute("aria-current", lang === "en" ? "true" : "false");
-          btnRu.setAttribute("aria-current", lang === "ru" ? "true" : "false");
-          var nextEn = new URLSearchParams(window.location.search);
-          nextEn.set("lang", "en");
-          btnEn.href = window.location.pathname + "?" + nextEn.toString() + window.location.hash;
-          var nextRu = new URLSearchParams(window.location.search);
-          nextRu.set("lang", "ru");
-          btnRu.href = window.location.pathname + "?" + nextRu.toString() + window.location.hash;
-        }
-      }
-
-      // Build clean store links preserving campaign attribution without third-party trackers or cookies
       var src = params.get("utm_source") || params.get("src") || "";
       var med = params.get("utm_medium") || params.get("med") || "web_router";
       var cmp = params.get("utm_campaign") || params.get("ct") || params.get("story") || "";
@@ -298,61 +329,81 @@
       if (refParts.length > 0) {
         playUrl += "&referrer=" + encodeURIComponent(refParts.join("&"));
       }
+      document.getElementById("andBtn").href = playUrl;
 
-      var iosUrl = CONFIG.iosFallbackAnchor;
+      var iosBtn = document.getElementById("iosBtn");
       if (CONFIG.iosAppId) {
-        iosUrl = "https://apps.apple.com/app/apple-store/id" + encodeURIComponent(CONFIG.iosAppId);
+        var iosUrl = "https://apps.apple.com/app/apple-store/id" + encodeURIComponent(CONFIG.iosAppId);
         var iosParams = [];
         if (CONFIG.iosProviderToken) iosParams.push("pt=" + encodeURIComponent(CONFIG.iosProviderToken));
         var ctVal = (params.get("ct") || cmp || cnt || src || "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40);
         if (ctVal) iosParams.push("ct=" + encodeURIComponent(ctVal));
         iosParams.push("mt=8");
-        iosUrl += "?" + iosParams.join("&");
+        iosBtn.href = iosUrl + "?" + iosParams.join("&");
+        iosBtn.classList.remove("is-pending");
+        iosBtn.setAttribute("target", "_blank");
+        iosBtn.setAttribute("rel", "noopener noreferrer");
       }
 
-      var playLinks = document.querySelectorAll(".js-play-link");
-      for (var p = 0; p < playLinks.length; p++) {
-        playLinks[p].href = playUrl;
-      }
-      var iosLinks = document.querySelectorAll(".js-ios-link");
-      for (var k = 0; k < iosLinks.length; k++) {
-        if (CONFIG.iosAppId) {
-          iosLinks[k].href = iosUrl;
-          iosLinks[k].setAttribute("target", "_blank");
-          iosLinks[k].setAttribute("rel", "noopener noreferrer");
-        } else {
-          iosLinks[k].removeAttribute("href");
-          iosLinks[k].setAttribute("aria-disabled", "true");
-          iosLinks[k].classList.add("is-pending");
-          iosLinks[k].innerHTML = '<span data-lang="en">App Store &middot; In Review (Coming Soon)</span><span data-lang="ru" hidden>App Store &middot; На проверке (скоро выход)</span>';
-        }
-      }
-
-      // Highlight matching live store card without pointing iPhone users to an unapproved store URL
-      var fork = document.getElementById("store-fork");
       var iosCard = document.getElementById("card-ios");
       var androidCard = document.getElementById("card-android");
-      if (fork && iosCard && androidCard) {
-        if (isIOS && CONFIG.iosAppId) {
-          iosCard.classList.add("is-recommended");
-          iosCard.style.order = "1";
-          androidCard.style.order = "2";
-        } else {
-          androidCard.classList.add("is-recommended");
-          androidCard.style.order = "1";
-          iosCard.style.order = "2";
-        }
+      if (isIOS && CONFIG.iosAppId) {
+        iosCard.classList.add("is-recommended");
+      } else {
+        androidCard.classList.add("is-recommended");
       }
 
-      // If URL hash directly points to a Russian legal section, show RU switcher highlight cleanly
-      if (window.location.hash === "#privacy-ru" || window.location.hash === "#terms-ru" || window.location.hash === "#faq-ru") {
-        applyLang("ru");
-      } else if (window.location.hash === "#privacy" || window.location.hash === "#terms" || window.location.hash === "#faq") {
-        if (!explicitLang) applyLang("en");
-        else applyLang(activeLang);
-      } else {
-        applyLang(activeLang);
+      function detectLang() {
+        var ql = (params.get("lang") || "").toLowerCase();
+        if (ql === "zh-hans" || ql === "zh-cn") ql = "zh";
+        if (STRINGS[ql]) return ql;
+        try {
+          var saved = localStorage.getItem("lant_lang");
+          if (saved && STRINGS[saved]) return saved;
+        } catch (e) {}
+        var nav = (navigator.language || "en").toLowerCase();
+        if (nav.indexOf("kk") === 0) return "ru";
+        var base = nav.split("-")[0];
+        return STRINGS[base] ? base : "en";
       }
+
+      function applyLang(code) {
+        var t = STRINGS[code] || STRINGS.en;
+        document.documentElement.lang = t.html_lang;
+        document.getElementById("hubLink").textContent = t.hub;
+        document.getElementById("pageH1").textContent = t.h1;
+        document.getElementById("pageSub").textContent = t.sub;
+        document.getElementById("iosRec").textContent = t.ios_rec;
+        document.getElementById("iosBtn").textContent = t.ios_btn;
+        document.getElementById("iosTerms").innerHTML = t.ios_terms;
+        document.getElementById("andRec").textContent = t.and_rec;
+        document.getElementById("andBtn").textContent = t.and_btn;
+        document.getElementById("andTerms").innerHTML = t.and_terms;
+        document.getElementById("releaseNote").textContent = t.note;
+
+        var baseHref = "../" + t.prefix;
+        document.getElementById("brandHome").href = baseHref;
+        document.getElementById("lnkProd").textContent = t.nav_prod;
+        document.getElementById("lnkProd").href = baseHref + "#product";
+        document.getElementById("lnkGuide").textContent = t.nav_guide;
+        document.getElementById("lnkGuide").href = baseHref + "manual-renewal-reminders/";
+        document.getElementById("lnkFaq").textContent = t.nav_faq;
+        document.getElementById("lnkFaq").href = baseHref + "#faq";
+        document.getElementById("lnkPriv").textContent = t.nav_priv;
+        document.getElementById("lnkPriv").href = baseHref + "#privacy";
+
+        document.querySelectorAll("#langSeg button").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-lang") === code);
+        });
+        try { localStorage.setItem("lant_lang", code); } catch (e) {}
+      }
+
+      document.getElementById("langSeg").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-lang]");
+        if (b) applyLang(b.getAttribute("data-lang"));
+      });
+
+      applyLang(detectLang());
     })();
   </script>
 </body>
