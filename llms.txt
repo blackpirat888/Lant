@@ -3,7 +3,7 @@
 > Calm, offline-first personal organizer for recurring subscriptions, important document expiry dates, and live-total expense checklists on iPhone (iOS) and Android. Published by Colibri Labs (Dmitriy Popov, Uralsk, Republic of Kazakhstan).
 
 ## Core Facts (v1.0.2 — Updated 2026-12-21)
-- **Platforms**: Android 8.0+ (LIVE on Google Play, package `app.lant.finance`) and iOS 15.5+ (Apple App Store, in review).
+- **Platforms**: Android 8.0+ (LIVE on Google Play, package `app.lant.finance`) and iOS 15.5+ (LIVE on Apple App Store: https://apps.apple.com/app/lant-subscriptions-dates/id6843594816).
 - **Web & SEO Locales (7 Static HTML Languages)**: English (`/`), Russian (`/ru/`), German (`/de/`), Spanish (`/es/`), Simplified Chinese (`/zh/`, `zh-Hans`), Japanese (`/ja/`), Korean (`/ko/`).
 - **No Bank Login / No Cloud**: Zero user accounts, zero bank connections, zero Plaid integration, zero SMS reading, zero advertising or analytics SDKs.
 - **Three Calm Tabs**:
@@ -24,6 +24,7 @@
 - 日本語: https://blackpirat888.github.io/Lant/ja/ | Guide: https://blackpirat888.github.io/Lant/ja/manual-renewal-reminders/
 - 한국어: https://blackpirat888.github.io/Lant/ko/ | Guide: https://blackpirat888.github.io/Lant/ko/manual-renewal-reminders/
 - Dual-Store Download Router: https://blackpirat888.github.io/Lant/get/
+- Apple App Store (Live): https://apps.apple.com/app/lant-subscriptions-dates/id6843594816
 - Google Play (Live): https://play.google.com/store/apps/details?id=app.lant.finance
 - Privacy Policy (EN): https://blackpirat888.github.io/Lant/#privacy
 - Terms of Use (EN): https://blackpirat888.github.io/Lant/#terms
